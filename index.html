@@ -555,11 +555,11 @@
         .custom-scroll::-webkit-scrollbar { width: 6px; }
         .custom-scroll::-webkit-scrollbar-thumb { background: linear-gradient(#00d4ff55,#a855f755); border-radius: 6px; }
         #iso-legend > div { backdrop-filter: blur(10px); box-shadow: 0 10px 30px -14px rgba(0,0,0,.9); border-radius: 12px !important; }
-
-
+ 
+ 
         /* ===== HERO BANNER - native 1910 x 497 px image, shown without cropping ===== */
         .hero-banner { width: 100%; max-width: 1910px; margin-left: auto; margin-right: auto; aspect-ratio: 1910 / 497; min-height: 0 !important; height: auto;
-            background-size: 100% 100% !important; background-position: center; border-radius: 20px; }
+            background-size: 100% 100% !important; background-position: center; border-radius: 10px; }
         .hero-overlay { padding: clamp(14px, 2.4vw, 40px) clamp(16px, 2.6vw, 44px) clamp(14px, 2.2vw, 34px) !important; justify-content: flex-end; }
         .hero-overlay > div:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(5px, .6vw, 10px) !important; margin-bottom: clamp(6px, 1vw, 14px) !important; }
         .hero-overlay .badge { font-size: clamp(8px, .72vw, 11px) !important; padding: clamp(3px, .32vw, 6px) clamp(7px, .8vw, 14px) !important; white-space: nowrap; }
@@ -570,7 +570,7 @@
             .hero-banner { aspect-ratio: auto; min-height: 280px !important; background-size: cover !important; }
             .hero-title, .hero-subtitle { max-width: 100%; }
         }
-
+ 
         /* ===== SPAN BOXES ===== */
         .span-box { border-radius: 18px; padding: 16px 16px 14px; margin-bottom: 16px; position: relative; overflow: hidden;
             background: linear-gradient(180deg, rgba(15,23,42,.75), rgba(2,6,23,.6)); border: 1px solid rgba(148,163,184,.14); box-shadow: 0 20px 50px -30px rgba(0,0,0,.9); }
@@ -586,7 +586,7 @@
         .span-box .param-grid-2 { margin-top: 4px; }
         .span-right.single #right-sec-wrap { display:none; }
         #right-sec-wrap { transition: opacity .25s; }
-
+ 
         /* ===== COMPACT INPUTS + SECTION DETAILS ===== */
         .span-toggles { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
         .span-toggles label { flex: 1 1 280px; margin: 0; padding: 8px 12px; border-radius: 12px; background: rgba(148,163,184,.05); border: 1px solid rgba(148,163,184,.1); }
@@ -609,7 +609,7 @@
         .xsec-title { font: 700 10.5px 'Orbitron', sans-serif; letter-spacing: .1em; margin-bottom: 4px; }
         .xsec-title em { font-style: normal; font-weight: 600; letter-spacing: .04em; color: #64748b; font-size: 9px; margin-left: 4px; }
         @media (max-width: 700px) { .xsec-grid { grid-template-columns: 1fr; } }
-
+ 
         /* ===== INTERACTIVE SECTION EDITOR ===== */
         .xsec-grid { display:grid !important; grid-template-columns: repeat(4, 1fr); gap:10px; }
         .xsec-row { display:contents; }
@@ -627,7 +627,7 @@
         .dim-in:has(input:disabled) { opacity:.7; cursor:not-allowed; }
         .span-grid { grid-template-columns: 1fr 1fr !important; }
         @media (max-width: 700px) { .xsec-row, .span-grid { grid-template-columns: 1fr !important; } }
-
+ 
         /* ===== PREMIUM EXPERIENCE LAYER ===== */
         #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 9999; background: linear-gradient(90deg,#00d4ff,#6366f1,#a855f7,#f5b342); box-shadow: 0 0 14px rgba(0,212,255,.7); transition: width .08s linear; }
         header.scrolled { background: rgba(2,6,23,.84) !important; backdrop-filter: blur(24px) saturate(1.5); box-shadow: 0 16px 44px -16px rgba(0,0,0,.8) !important; }
@@ -674,7 +674,7 @@
         @media (max-width:1100px) { .intro-strip { grid-template-columns:1fr; } .tiles { grid-template-columns:repeat(3,1fr); } }
         @media (max-width:820px) { .hero-left { max-width:100%; } .hero-rotator { display:none; } .hero-video { object-position:60% 42%; } .tiles { grid-template-columns:repeat(2,1fr); } }
         @media (prefers-reduced-motion: reduce) { .hero-shine, .hero-cta svg { animation:none; } html.js-reveal .reveal { opacity:1; transform:none; transition:none; } }
-
+ 
         /* ===== HERO TEXT (badges + title + subtitle) ===== */
         .hero-banner .hero-overlay > .hero-left { max-width: min(50%, 940px); }
         .hero-title { filter: drop-shadow(0 3px 14px rgba(0,0,0,.75)); max-width: 100% !important; }
@@ -682,7 +682,7 @@
         @media (max-width: 820px) { .hero-banner .hero-overlay > .hero-left { max-width: 100%; } }
         .hero-banner .hero-overlay { padding-bottom: 6px !important; }
         .hero-banner .hero-subtitle { margin-bottom: 0 !important; }
-
+ 
         /* ===== COMPACT VIEW COLUMN ===== */
         .split-layout > div:nth-child(2) { align-self: start; gap: 12px !important; }
         .split-layout .viz-panel { flex: none !important; min-height: 0 !important; }
@@ -695,15 +695,165 @@
         .light-mode .glass, .light-mode .viz-panel, .light-mode .code-panel { background: rgba(255,255,255,.88) !important; }
         .light-mode .section-card { background: rgba(248,250,252,.9) !important; }
         .light-mode .input-hq { background: #fff !important; color: #0f172a; }
+
+        /* ===================================================================
+           PREMIUM LIGHT THEME  -  crisp, opaque, high-contrast (no blur)
+           =================================================================== */
+        .light-mode {
+            --bg-primary:#eef2f8; --bg-elevated:#ffffff; --bg-card:#ffffff;
+            --border:#d7dfeb; --text-primary:#0b1220; --text-secondary:#334155; --text-muted:#64748b;
+            --accent-cyan:#0369a1; --accent-violet:#6d28d9; --accent-emerald:#15803d;
+            --glass-bg:#ffffff; --glass-border:#d7dfeb; --ring:rgba(2,132,199,.28);
+            --card-shadow: 0 1px 2px rgba(15,23,42,.06), 0 10px 28px -10px rgba(15,23,42,.16);
+        }
+        .light-mode .bg-mesh {
+            background:
+                radial-gradient(ellipse 70% 45% at 10% 0%, rgba(14,165,233,.16), transparent 60%),
+                radial-gradient(ellipse 60% 40% at 92% 6%, rgba(139,92,246,.13), transparent 60%),
+                radial-gradient(ellipse 60% 40% at 50% 100%, rgba(16,185,129,.07), transparent 60%),
+                linear-gradient(180deg,#f5f8fd 0%,#e8eef7 100%);
+        }
+        .light-mode .eng-grid {
+            background-image: linear-gradient(rgba(30,64,175,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(30,64,175,.05) 1px, transparent 1px);
+        }
+        .light-mode #particles { opacity: .3; }
+
+        /* header: solid white with gradient hairline border */
+        .light-mode header.glass, .light-mode header.glass.scrolled {
+            background: linear-gradient(#fff,#fff) padding-box, linear-gradient(90deg,#0ea5e9,#6366f1,#a855f7) border-box !important;
+            border: 1.5px solid transparent !important;
+            backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+            box-shadow: 0 12px 30px -14px rgba(15,23,42,.30) !important;
+        }
+        .light-mode header h1 { color:#0b1220 !important; }
+        .light-mode header .bg-slate-800\/80 { background:#0f172a !important; border-color:#0f172a !important; }
+        .light-mode header .bg-slate-800\/80:hover { background:#1e293b !important; }
+        .light-mode header .bg-emerald-500\/5 { background:rgba(22,163,74,.09) !important; border-color:rgba(22,163,74,.35) !important; }
+
+        /* cards / panels: opaque white, no blur */
+        .light-mode .glass, .light-mode .viz-panel, .light-mode .code-panel {
+            background:#ffffff !important; border:1px solid #d7dfeb !important;
+            box-shadow: var(--card-shadow) !important;
+            backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+        }
+        .light-mode .glass:hover { border-color:#7dd3fc !important; box-shadow:0 1px 2px rgba(15,23,42,.06), 0 16px 36px -12px rgba(3,105,161,.28) !important; }
+        .light-mode .viz-panel:hover { border-color:#7dd3fc !important; box-shadow:0 1px 2px rgba(15,23,42,.06), 0 16px 36px -12px rgba(3,105,161,.28) !important; }
+        .light-mode .viz-title { background:#f3f7fc; border-bottom:1px solid #d7dfeb; color:#0369a1; }
+        .light-mode .viz-title::before { background:#0284c7; box-shadow:none; }
+        .light-mode .viz-title .text-slate-500 { color:#475569 !important; }
+
+        .light-mode .section-header { color:#0369a1; }
+        .light-mode .section-header::before { box-shadow:none; }
+        .light-mode .section-card { background:#f8fafd !important; border:1px solid #dbe3ef !important; box-shadow:0 1px 2px rgba(15,23,42,.05); }
+        .light-mode .section-card:hover { border-color:#7dd3fc !important; box-shadow:0 12px 28px -16px rgba(3,105,161,.35) !important; }
+        .light-mode .section-card-title { color:#5b21b6; border-bottom:1px solid rgba(109,40,217,.18); }
+        .light-mode .section-card-title::before { box-shadow:none; }
+
+        /* labels + inputs */
+        .light-mode .input-label { color:#334155 !important; }
+        .light-mode .input-unit { color:#64748b; }
+        .light-mode .input-hq {
+            background:#ffffff !important; color:#0b1220 !important;
+            border:1.5px solid #c5d0e0 !important; box-shadow: inset 0 1px 2px rgba(15,23,42,.05);
+        }
+        .light-mode .input-hq:hover { border-color:#38bdf8 !important; }
+        .light-mode .input-hq:focus { border-color:#0284c7 !important; box-shadow:0 0 0 3px rgba(2,132,199,.22) !important; }
+        .light-mode .input-hq:disabled { background:#eef2f7 !important; color:#64748b !important; }
+        .light-mode .input-hq.bg-slate-800\/60 { background:#eaf3fc !important; border-color:#c3d6ec !important; }
+        .light-mode select.input-hq option { background:#fff; color:#0b1220; }
+        .light-mode input[type=checkbox] { background:#fff; border:1.5px solid #94a3b8; }
+        .light-mode input[type=checkbox]::after { border-color:#fff; }
+        .light-mode input[type=checkbox]:checked { box-shadow:0 2px 8px rgba(2,132,199,.4); }
+
+        /* span boxes */
+        .light-mode .span-box { background:#ffffff !important; border:1px solid #d7dfeb; box-shadow:var(--card-shadow); }
+        .light-mode .span-left::before, .light-mode .span-right::before { box-shadow:none; width:4px; }
+        .light-mode .span-box-head { border-bottom:1px solid #e2e8f0; }
+        .light-mode .span-box-sub { color:#64748b; }
+        .light-mode .span-prev { background:#f1f5fb; border:1px solid #d7dfeb; }
+        .light-mode .sub-title { color:#4338ca; }
+        .light-mode .sub-title span { color:#64748b; }
+        .light-mode .span-toggles label { background:#f1f5fb; border:1px solid #d7dfeb; color:#334155; }
+
+        /* cross-section editor */
+        .light-mode .xsec-cell { background:#ffffff !important; box-shadow:0 1px 2px rgba(15,23,42,.06); }
+        .light-mode .xsec-title em { color:#64748b; }
+        .light-mode .xsec-key { color:#475569; }
+        .light-mode .dim-in { background:#ffffff; box-shadow:0 2px 8px -3px rgba(15,23,42,.30); }
+        .light-mode .dim-in b { color:#b45309; }
+        .light-mode .dim-in input { color:#0b1220; }
+        .light-mode .dim-in input:disabled { color:#64748b; }
+        .light-mode .dim-in:focus-within { background:#f0f9ff; }
+        .light-mode .xsec-canvas svg text { fill:#b45309; }
+        .light-mode .xsec-canvas svg line[stroke="#f59e0b"] { stroke:#d97706; }
+        .light-mode .xsec-canvas svg line[stroke="#64748b"] { stroke:#94a3b8; }
+
+        .light-mode .stat-item { border-bottom:1px solid #e2e8f0; }
+
+        /* viewer buttons (no blur, clear) */
+        .light-mode .view-btn { background:#ffffff !important; border:1px solid #c5d0e0 !important; color:#334155 !important; backdrop-filter:none !important; box-shadow:0 1px 3px rgba(15,23,42,.12); }
+        .light-mode .view-btn:hover { background:#f0f9ff !important; border-color:#0284c7 !important; color:#0369a1 !important; }
+
+        /* code panel */
+        .light-mode .code-panel { background:#fbfcfe !important; }
+        .light-mode .code-content { color:#1e293b; }
+        .light-mode .code-content::-webkit-scrollbar-thumb { background:#cbd5e1; }
+        .light-mode .code-content::-webkit-scrollbar-thumb:hover { background:#94a3b8; }
+
+        /* buttons */
+        .light-mode .btn-generate { box-shadow:0 14px 34px -12px rgba(79,70,229,.55), inset 0 1px 0 rgba(255,255,255,.3) !important; }
+        .light-mode .theme-toggle { background:rgba(245,158,11,.22); border-color:rgba(217,119,6,.5); }
+
+        /* badges (readable on white) */
+        .light-mode .badge-cyan   { background:rgba(2,132,199,.10);  border:1px solid rgba(2,132,199,.35);  color:#0369a1; }
+        .light-mode .badge-violet { background:rgba(109,40,217,.09); border:1px solid rgba(109,40,217,.32); color:#6d28d9; }
+        .light-mode .badge-emerald{ background:rgba(22,163,74,.10);  border:1px solid rgba(22,163,74,.35);  color:#15803d; }
+        .light-mode .badge-amber  { background:rgba(217,119,6,.11);  border:1px solid rgba(217,119,6,.38);  color:#b45309; }
+
+        /* hero sits on a dark video: keep its text light in both themes */
+        .light-mode .hero-banner { box-shadow:0 26px 60px -26px rgba(15,23,42,.55), 0 0 0 1px #cbd5e1; }
+        .light-mode .hero-banner .hero-subtitle { color:#e2e8f0 !important; text-shadow:0 2px 12px rgba(0,0,0,.85); }
+        .light-mode .hero-banner .badge { backdrop-filter:none; }
+        .light-mode .hero-banner .badge-cyan   { background:rgba(2,6,23,.55); border-color:rgba(0,212,255,.6);  color:#67e8f9; }
+        .light-mode .hero-banner .badge-violet { background:rgba(2,6,23,.55); border-color:rgba(168,85,247,.6); color:#d8b4fe; }
+        .light-mode .hero-banner .badge-emerald{ background:rgba(2,6,23,.55); border-color:rgba(34,197,94,.6);  color:#86efac; }
+        .light-mode .hero-banner .badge-amber  { background:rgba(2,6,23,.55); border-color:rgba(245,158,11,.6); color:#fcd34d; }
+
+        /* intro tiles */
+        .light-mode .tile { background:#fff; border:1px solid #d7dfeb; box-shadow:var(--card-shadow); }
+        .light-mode .tile-u, .light-mode .tile-l { color:#475569; }
+        .light-mode .tile-n { background:linear-gradient(135deg,#0369a1,#6d28d9); -webkit-background-clip:text; background-clip:text; }
+        .light-mode .intro-title { background:linear-gradient(135deg,#0369a1,#6d28d9 60%,#15803d); -webkit-background-clip:text; background-clip:text; }
+
+        /* utility colours darkened for white backgrounds */
+        .light-mode .text-slate-300 { color:#1e293b !important; }
+        .light-mode .text-slate-400, .light-mode .text-slate-500 { color:#475569 !important; }
+        .light-mode .text-cyan-400 { color:#0369a1 !important; }
+        .light-mode .text-violet-400 { color:#6d28d9 !important; }
+        .light-mode .text-emerald-400 { color:#15803d !important; }
+        .light-mode .text-amber-400 { color:#b45309 !important; }
+        .light-mode .hover\:text-cyan-400:hover { color:#0369a1 !important; }
+        .light-mode .hover\:text-violet-400:hover { color:#6d28d9 !important; }
+        .light-mode .hover\:text-white:hover { color:#0b1220 !important; }
+        .light-mode .hover\:bg-slate-800\/50:hover, .light-mode .hover\:bg-slate-700\/50:hover { background:#e6edf7 !important; }
+        .light-mode .bg-slate-800\/30 { background:#f1f5fb !important; }
+        .light-mode .border-slate-700\/30 { border-color:#d7dfeb !important; }
+        .light-mode [style*="color:#00d4ff"] { color:#0369a1 !important; }
+        .light-mode [style*="color:#22c55e"] { color:#15803d !important; }
+        .light-mode [style*="color:#64748b"] { color:#475569 !important; }
+
+        /* ===== hidden-in-plain-sight Analytics button (page end, bottom-right) ===== */
+        .analytics-ghost { width:26px; height:26px; display:grid; place-items:center; background:transparent; border:0; cursor:pointer; color:var(--text-secondary); opacity:.07; transition:opacity .3s; }
+        .analytics-ghost:hover, .analytics-ghost:focus-visible { opacity:.65; outline:none; }
     </style>
 </head>
 <body class="scroll-smooth">
     <div id="scroll-progress"></div>
-
+ 
     <div class="bg-mesh"></div>
     <div class="eng-grid"></div>
     <canvas id="particles"></canvas>
-
+ 
     <!-- Header -->
     <header class="sticky top-0 z-50 glass mx-5 mt-4 px-6 py-3 rounded-2xl flex items-center justify-between">
         <div class="flex items-center gap-4">
@@ -723,7 +873,7 @@
                 <p class="text-[10px] text-slate-400 font-medium tracking-wide">SOFiSTiK TEDDY Generator v1.0</p>
             </div>
         </div>
-
+ 
         <div class="flex items-center gap-5">
             <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-emerald-500/5 border border-emerald-500/15">
                 <div class="status-dot"></div>
@@ -737,17 +887,13 @@
             <button onclick="downloadScript()" class="px-4 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/50 text-xs font-semibold text-white transition-all hover:shadow-lg hover:shadow-cyan-500/10 hover:border-cyan-500/30">
                 Export .DAT
             </button>
-            <button onclick="toggleAnalytics()" class="px-4 py-2 rounded-xl bg-violet-800/80 hover:bg-violet-700/80 border border-violet-700/50 text-xs font-semibold text-white transition-all hover:shadow-lg hover:shadow-violet-500/10 hover:border-violet-500/30 flex items-center gap-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                Analytics
-            </button>
             <a href="https://www.linkedin.com/in/vikas-kumar-prasad-7189392b8" target="_blank" class="px-4 py-2 rounded-xl bg-[#0077b5]/80 hover:bg-[#0077b5] border border-[#0077b5]/50 text-xs font-semibold text-white transition-all hover:shadow-lg hover:shadow-[#0077b5]/20 hover:border-[#0077b5] flex items-center gap-2">
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                 Contact Us
             </a>
         </div>
     </header>
-
+ 
     <!-- Hero: looping video banner (vidiovikas.mp4) -->
     <div class="mx-5 mt-5 max-w-[1920px] mx-auto fade-in">
         <div class="hero-banner" id="hero">
@@ -765,17 +911,17 @@
                         <span class="badge badge-emerald">IRC 6:2017</span>
                         <span class="badge badge-amber">BUG-FREE</span>
                     </div>
-                    <h2 class="hero-title">Generate SOFiSTiK TEDDY Scripts with AI</h2>
+                    <h2 class="hero-title">Generate SOFiSTiK TEDDY Scripts for Composite Deck</h2>
                     <p class="hero-subtitle">Transform engineering requirements into production-ready TEDDY code. Parametric bridge design powered by advanced structural intelligence.</p>
                 </div>
             </div>
         </div>
     </div>
-
-
+ 
+ 
     <!-- Main Split Layout -->
     <div class="split-layout mt-6" id="inputs">
-
+ 
         <!-- LEFT: Input Parameters Panel (50%) -->
         <div class="flex flex-col gap-4">
             <div class="glass rounded-2xl p-5 h-fit fade-in delay-1">
@@ -786,9 +932,9 @@
                         <button onclick="loadDefaults()" class="text-[10px] text-slate-500 hover:text-violet-400 font-mono font-medium transition-colors px-3 py-1 rounded-lg hover:bg-slate-800/50">DEFAULTS</button>
                     </div>
                 </div>
-
+ 
                 <div class="space-y-3">
-
+ 
                     <!-- General Bridge Parameters -->
                     <div class="section-card">
                         <div class="section-card-title">General Bridge Parameters</div>
@@ -817,7 +963,7 @@
                             </div>
                         </div>
                     </div>
-
+ 
                     <div class="span-toggles"><label class="flex items-center gap-2 text-xs cursor-pointer" style="color: var(--text-secondary);">
       <input type="checkbox" id="input-twospan" checked onchange="toggleTwoSpan(this.checked)"><span>Generate two spans (left + right)</span></label><label id="samesec-row" class="flex items-center gap-2 text-xs cursor-pointer" style="color: var(--text-secondary);">
       <input type="checkbox" id="input-samesec" checked onchange="toggleSameSec(this.checked)"><span>Right span uses the same sections as the left span</span></label></div>
@@ -836,7 +982,7 @@
     <div class="input-hq bg-slate-800/60 font-bold flex items-center" style="color:#00d4ff" id="display-xgspacing">5.00</div></div>
     <div><label class="input-label">Support Cross Girders</label><div class="input-hq bg-slate-800/60 font-bold flex items-center" style="color:#00d4ff">2 at bearings</div></div>
   </div></div>
-
+ 
                     <!-- RIGHT SPAN BOX -->
 <div class="span-box span-right">
   <div class="span-box-head"><div><div class="span-box-title" style="color:#22c55e">RIGHT SPAN</div>
@@ -850,16 +996,16 @@
     <div><label class="input-label">XG Spacing <span class="input-unit">m</span></label>
     <div class="input-hq bg-slate-800/60 font-bold flex items-center" style="color:#22c55e" id="display-xgspacingR">5.00</div></div>
   </div></div>
-
+ 
                     </div>
-
+ 
                     <!-- Cross-Section Editor: dimensions are typed directly on the drawings -->
                     <div class="section-card" id="xsec-card">
                         <div class="section-card-title">Cross-Section Editor <span style="margin-left:auto;font-weight:600;letter-spacing:.06em;color:#64748b;font-size:10px">TYPE DIRECTLY ON THE DRAWINGS &nbsp;|&nbsp; ALL DIMENSIONS IN mm</span></div>
                         <div id="xsec-grid" class="xsec-grid"><div class="xsec-row" id="xsec-left"></div><div class="xsec-row" id="right-sec-wrap"></div></div>
                         <div class="xsec-key">bt / bb = top / bottom flange width &nbsp;&middot;&nbsp; tt / tb = top / bottom flange thickness &nbsp;&middot;&nbsp; h = web height &nbsp;&middot;&nbsp; tw = web thickness</div>
                     </div>
-
+ 
                     <!-- Material Parameters -->
                     <div class="section-card">
                         <div class="section-card-title">Material & Loads</div>
@@ -890,10 +1036,10 @@
                 </div>
             </div>
         </div>
-
+ 
         <!-- RIGHT: Live Visualization Panel (50%) -->
         <div class="flex flex-col gap-4">
-
+ 
             <!-- Top: Isometric 3D View -->
             <div class="viz-panel flex-1 min-h-[300px] flex flex-col fade-in delay-2" style="flex: 1.2;">
                 <div class="viz-title">
@@ -909,7 +1055,7 @@
                     </div>
                 </div>
             </div>
-
+ 
             <!-- Middle: Transverse Cross-Section View -->
             <div class="viz-panel flex-1 min-h-[250px] flex flex-col fade-in delay-3" style="flex: 1;">
                 <div class="viz-title">
@@ -925,7 +1071,7 @@
                     </div>
                 </div>
             </div>
-
+ 
             <!-- Bottom: Longitudinal view View -->
             <div class="viz-panel flex-1 min-h-[250px] flex flex-col fade-in delay-4" style="flex: 1;">
                 <div class="viz-title">
@@ -942,10 +1088,10 @@
                     </div>
                 </div>
             </div>
-
+ 
         </div>
     </div>
-
+ 
     <!-- Generate Button -->
     <div class="flex justify-center py-6 fade-in delay-3">
         <button onclick="generateFullScript()" class="btn-generate flex items-center gap-3">
@@ -955,7 +1101,7 @@
             <span>INITIATE GENERATION</span>
         </button>
     </div>
-
+ 
     <!-- Generated TEDDY Script Panel (Last) -->
     <div class="mx-5 mb-8 max-w-[1920px] mx-auto fade-in delay-4">
         <div class="glass rounded-2xl p-5 flex flex-col" style="min-height: 300px;">
@@ -984,13 +1130,13 @@
             </div>
         </div>
     </div>
-
+ 
     <script>
         // --- Particle System ---
         const particleCanvas = document.getElementById('particles');
         const pCtx = particleCanvas.getContext('2d');
         let particles = [];
-
+ 
         function initParticles() {
             particleCanvas.width = window.innerWidth;
             particleCanvas.height = window.innerHeight;
@@ -1006,7 +1152,7 @@
                 });
             }
         }
-
+ 
         function animateParticles() {
             pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
             particles.forEach(p => {
@@ -1021,15 +1167,19 @@
             });
             requestAnimationFrame(animateParticles);
         }
-
+ 
         // --- Theme Toggle ---
         let isDarkMode = true;
         function toggleTheme() {
             isDarkMode = !isDarkMode;
             document.body.classList.toggle('light-mode', !isDarkMode);
+            if (typeof scene !== 'undefined' && scene) scene.background = new THREE.Color(isDarkMode ? 0x01040f : 0xf3f7fc);
+            if (typeof gridHelper !== 'undefined' && gridHelper) {
+                (Array.isArray(gridHelper.material) ? gridHelper.material : [gridHelper.material]).forEach(m => { m.transparent = true; m.opacity = isDarkMode ? 1 : 0.28; });
+            }
             setTimeout(() => { drawAllViews(); }, 100);
         }
-
+ 
         // --- State Management ---
         const defaults = {
             span: 20, girders: 4, spacing: 2.0, slab: 250,
@@ -1043,7 +1193,7 @@
             xgtfwR: 300, xgtfR: 20, xgwebhR: 1000, xgwebtR: 16, xgbbwR: 300, xgbbdR: 30
         };
         let params = { ...defaults };
-
+ 
         // ---- Two-span helpers ----
         function rightSec() {
             const keys = ['tfw','tf','webh','webt','bbw','bbd','xgtfw','xgtf','xgwebh','xgwebt','xgbbw','xgbbd'];
@@ -1092,7 +1242,7 @@
         let generatedScript = '';
         let transverseZoom = 1, longitudinalZoom = 1;
         let transversePan = { x: 0, y: 0 }, longitudinalPan = { x: 0, y: 0 };
-
+ 
         function updateParam(key, value) {
             params[key] = parseFloat(value);
             if (params.samesec && SEC_KEYS.includes(key)) syncRightFromLeft();
@@ -1100,8 +1250,8 @@
             drawAllViews();
             update3DModel();
         }
-
-
+ 
+ 
         function updateDisplayValues() {
             const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
             setTxt('display-xgspacing', (params.span / (params.ncxg + 1)).toFixed(2));
@@ -1113,7 +1263,7 @@
                 llb.title = 'IRC 6 live load combinations\n' + [1, 2, 3, 4, 5, 6].map(ircCombo).join('\n');
             }
         }
-
+ 
         function resetParams() {
             params = { ...defaults };
             Object.keys(defaults).forEach(key => {
@@ -1129,70 +1279,70 @@
             drawAllViews();
             update3DModel();
         }
-
+ 
         function loadDefaults() { resetParams(); }
-
+ 
         // --- 3D Three.js Setup ---
         let scene, camera, renderer, controls;
         let bridgeGroup, gridHelper;
         let isWireframe = false, showGrid = true;
-
+ 
         function initThreeJS() {
             const container = document.getElementById('three-container-iso');
             const rect = container.getBoundingClientRect();
-
+ 
             scene = new THREE.Scene();
             scene.background = new THREE.Color(0x01040f);
-
+ 
             camera = new THREE.PerspectiveCamera(45, rect.width / rect.height, 0.1, 1000);
             camera.position.set(30, 25, 30);
-
+ 
             renderer = new THREE.WebGLRenderer({ antialias: true });
             renderer.setSize(rect.width, rect.height);
             renderer.setPixelRatio(window.devicePixelRatio);
             renderer.shadowMap.enabled = true;
             renderer.shadowMap.type = THREE.PCFSoftShadowMap;
             container.appendChild(renderer.domElement);
-
+ 
             controls = new THREE.OrbitControls(camera, renderer.domElement);
             controls.enableDamping = true;
             controls.dampingFactor = 0.05;
             controls.minDistance = 10;
             controls.maxDistance = 250;
-
+ 
             const ambientLight = new THREE.AmbientLight(0x606a75, 0.9);
             scene.add(ambientLight);
-
+ 
             const dirLight = new THREE.DirectionalLight(0x00d4ff, 1.1);
             dirLight.position.set(20, 30, 20);
             dirLight.castShadow = true;
             scene.add(dirLight);
-
+ 
             const dirLight2 = new THREE.DirectionalLight(0xa855f7, 0.6);
             dirLight2.position.set(-20, 20, -20);
             scene.add(dirLight2);
-
+ 
             gridHelper = new THREE.GridHelper(50, 50, 0x1e293b, 0x0f172a);
             scene.add(gridHelper);
-
-
+ 
+ 
             bridgeGroup = new THREE.Group();
             scene.add(bridgeGroup);
-
+ 
             update3DModel();
             resetIsoView();
             animate3D();
         }
-
+ 
         function update3DModel() {
             if (!bridgeGroup) return;
             while(bridgeGroup.children.length > 0) {
                 bridgeGroup.remove(bridgeGroup.children[0]);
             }
-
+ 
             const totalW = (params.girders - 1) * params.spacing + params.ohl + params.ohr;
             const halfW = totalW / 2;
-
+ 
             const girderMat = new THREE.MeshStandardMaterial({ 
                 color: 0xC9D3DC, metalness: 0.6, roughness: 0.25,
                 emissive: 0x2d3f52, emissiveIntensity: 0.5,
@@ -1218,7 +1368,7 @@
                 emissive: 0x1d4d38, emissiveIntensity: 0.5,
                 transparent: true, opacity: 0.85, wireframe: isWireframe
             });
-
+ 
             const buildSpan = (x0, L, S, ncxg, gMat, xMat, tag, Lnum) => {
                 const girderDepth = (S.tf + S.webh + S.bbd) / 1000;
                 const xc = x0 + L / 2;
@@ -1238,7 +1388,7 @@
                 lbl.position.set(xc, 0.9, halfW + 2.2); bridgeGroup.add(lbl);
                 const slab = new THREE.Mesh(new THREE.BoxGeometry(L, params.slab / 1000, totalW), slabMat);
                 slab.position.set(xc, 0, 0); bridgeGroup.add(slab);
-
+ 
                 const xgDepth = (S.xgtf + S.xgwebh + S.xgbbd) / 1000;
                 const xgXs = [x0 + params.prj, x0 + L - params.prj];
                 for (let i = 1; i <= ncxg; i++) xgXs.push(x0 + L * i / (ncxg + 1));
@@ -1257,7 +1407,7 @@
             buildSpan(0, params.span, params, params.ncxg, girderMat, xgMat, 'LEFT SPAN', params.span);
             if (params.twospan) buildSpan(x2, params.spanR, rightSec(), params.ncxgR, girderMatR, xgMatR, 'RIGHT SPAN', params.spanR);
             const T = params.span + (params.twospan ? gapVis + params.spanR : 0);
-
+ 
             if (params.twospan) {
                 // dark open joint between the two decks (no solid block)
                 const jx = params.span + gapVis / 2;
@@ -1272,12 +1422,12 @@
             const a1 = new THREE.Mesh(new THREE.BoxGeometry(T, 0.04, 0.04), new THREE.MeshBasicMaterial({ color: 0xf59e0b }));
             a1.position.set(T / 2, params.slab / 2000 + 0.03, 0); bridgeGroup.add(a1);
             const al = makeLabel('A1 VEHICLE AXIS  \u2192', '#f59e0b'); al.position.set(-5.5, 0.6, 0); bridgeGroup.add(al);
-
+ 
             if (controls) controls.target.set(T / 2, -1.2, 0);
             if (gridHelper) gridHelper.position.x = T / 2;
             updateSectionDetails();
         }
-
+ 
         function makeLabel(text, color) {
             const c = document.createElement('canvas'); c.width = 512; c.height = 96;
             const g = c.getContext('2d');
@@ -1288,7 +1438,7 @@
             sp.scale.set(9.5, 1.8, 1); sp.renderOrder = 10;
             return sp;
         }
-
+ 
         function sectionSVG(S, col) {
             const D = S.tf + S.webh + S.bbd, W = Math.max(S.tfw, S.bbw);
             const k = 54 / Math.max(D, W);
@@ -1297,7 +1447,7 @@
                 .map(p => (cx + p[0] * k).toFixed(1) + ',' + (3 + p[1] * k).toFixed(1)).join(' ');
             return `<svg width="60" height="60" viewBox="0 0 60 60"><polygon points="${pts}" fill="${col}" fill-opacity="0.35" stroke="${col}" stroke-width="1.2"/></svg>`;
         }
-
+ 
         const SEC_MAIN = ['tfw','tf','webh','webt','bbw','bbd'], SEC_XG = ['xgtfw','xgtf','xgwebh','xgwebt','xgbbw','xgbbd'];
         const DIM_LABELS = ['bt','tt','h','tw','bb','tb'];
         const SEC_CELLS = [
@@ -1323,7 +1473,7 @@
             if (!(v > 0)) v = params[key];
             updateParam(key, v); el.value = v;
         }
-
+ 
         function secLayout(S) {
             const D = S.tf + S.webh + S.bbd, maxW = Math.max(S.tfw, S.bbw);
             const k = Math.min(170 / maxW, 190 / D), cx = 104, y0 = 46, f = v => v.toFixed(1);
@@ -1348,7 +1498,7 @@
                 [cx, y0 - 24, 'c'], [xv + 8, y0 + S.tf * k / 2, 'l'], [xv + 8, (yTf + yWb) / 2, 'l'],
                 [cx - 28, (yTf + yWb) / 2, 'r'], [cx, yBt + 25, 'c'], [xv + 8, yBt - S.bbd * k / 2, 'l'] ] };
         }
-
+ 
         function updateSectionDetails() {
             if (!secBuilt) buildSectionEditor();
             const xg = S => ({ tfw: S.xgtfw, tf: S.xgtf, webh: S.xgwebh, webt: S.xgwebt, bbw: S.xgbbw, bbd: S.xgbbd });
@@ -1380,13 +1530,13 @@
             if (pl) pl.innerHTML = sectionSVG(params, '#00d4ff');
             if (pr) pr.innerHTML = params.twospan ? sectionSVG(R, '#22c55e') : '';
         }
-
+ 
         function animate3D() {
             requestAnimationFrame(animate3D);
             controls.update();
             renderer.render(scene, camera);
         }
-
+ 
         function resetIsoView() {
             camera.position.set(30, 25, 30);
             const T = params.span + (params.twospan ? params.gap / 1000 + params.spanR : 0);
@@ -1396,45 +1546,45 @@
             camera.position.set(T / 2 + T * 0.2 * fz, 7 + T * 0.22 * fz, T * 0.68 * fz + 8);
             controls.target.set(T / 2, 0, 0); controls.update();
         }
-
+ 
         function toggleIsoWireframe() {
             isWireframe = !isWireframe;
             update3DModel();
         }
-
+ 
         function toggleIsoGrid() {
             showGrid = !showGrid;
             gridHelper.visible = showGrid;
         }
-
+ 
         // --- 2D Canvas Drawing ---
         const canvasT = document.getElementById('canvas-transverse');
         const ctxT = canvasT.getContext('2d');
         const canvasL = document.getElementById('canvas-longitudinal');
         const ctxL = canvasL.getContext('2d');
-
+ 
         function resizeCanvases() {
             const rectT = canvasT.parentElement.getBoundingClientRect();
             canvasT.width = rectT.width;
             canvasT.height = rectT.height;
-
+ 
             const rectL = canvasL.parentElement.getBoundingClientRect();
             canvasL.width = rectL.width;
             canvasL.height = rectL.height;
-
+ 
             drawAllViews();
         }
-
+ 
         function drawAllViews() {
             drawTransverse();
             drawLongitudinal();
         }
-
+ 
         function drawDimLine(ctx, x1, y1, x2, y2, label, color, opts) {
             const c = color || '#ffffff';
             const pad = (opts && opts.pad) || 18;
             const isHorizontal = Math.abs(y2 - y1) < 2;
-
+ 
             // Extension lines (thin, dashed, muted)
             ctx.save();
             ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
@@ -1454,7 +1604,7 @@
             }
             ctx.stroke();
             ctx.restore();
-
+ 
             // Main dimension line (solid, thick, colored)
             ctx.save();
             ctx.strokeStyle = c;
@@ -1467,7 +1617,7 @@
             ctx.lineTo(x2, y2);
             ctx.stroke();
             ctx.restore();
-
+ 
             // Arrowheads
             const angle = Math.atan2(y2 - y1, x2 - x1);
             const arrowLen = 8;
@@ -1491,7 +1641,7 @@
             ctx.closePath();
             ctx.fill();
             ctx.restore();
-
+ 
             // Label background (dark pill)
             const mx = (x1 + x2) / 2;
             const my = (y1 + y2) / 2;
@@ -1499,7 +1649,7 @@
             ctx.font = 'bold 11px "JetBrains Mono", monospace';
             const tw = ctx.measureText(label).width + 14;
             const th = 18;
-
+ 
             // Glow behind label
             ctx.shadowColor = 'rgba(0,0,0,0.9)';
             ctx.shadowBlur = 8;
@@ -1508,7 +1658,7 @@
             ctx.roundRect(mx - tw/2, my - th/2, tw, th, 4);
             ctx.fill();
             ctx.shadowBlur = 0;
-
+ 
             // Colored border
             ctx.strokeStyle = c;
             ctx.lineWidth = 1;
@@ -1517,7 +1667,7 @@
             ctx.roundRect(mx - tw/2, my - th/2, tw, th, 4);
             ctx.stroke();
             ctx.globalAlpha = 1;
-
+ 
             // Text
             ctx.fillStyle = c;
             ctx.textAlign = 'center';
@@ -1525,19 +1675,19 @@
             ctx.fillText(label, mx, my + 0.5);
             ctx.restore();
         }
-
+ 
         function drawTransverse() {
             const w = canvasT.width;
             const h = canvasT.height;
             ctxT.clearRect(0, 0, w, h);
             ctxT.fillStyle = isDarkMode ? '#01040f' : '#f8fafc';
             ctxT.fillRect(0, 0, w, h);
-
+ 
             // Premium grid background
             ctxT.strokeStyle = isDarkMode ? 'rgba(148, 163, 184, 0.04)' : 'rgba(148, 163, 184, 0.08)';
             for(let i=0; i<w; i+=25) { ctxT.beginPath(); ctxT.moveTo(i,0); ctxT.lineTo(i,h); ctxT.stroke(); }
             for(let i=0; i<h; i+=25) { ctxT.beginPath(); ctxT.moveTo(0,i); ctxT.lineTo(w,i); ctxT.stroke(); }
-
+ 
             const margin = 30;
             const totalW = ((params.girders - 1) * params.spacing + params.ohl + params.ohr);
             const scaleT = Math.min((w - margin * 2) / (totalW * 1.3), 80) * transverseZoom;
@@ -1546,32 +1696,32 @@
             const ohrPx = params.ohr * scaleT;
             const startTX = margin + ((w - margin * 2) - ((params.girders-1)*gsp + ohlPx + ohrPx)) / 2 + transversePan.x;
             const transY = h / 2 + transversePan.y;
-
+ 
             const slabH = params.slab / 10;
-
+ 
             // Draw deck slab with premium styling
             ctxT.fillStyle = isDarkMode ? 'rgba(168, 85, 247, 0.12)' : 'rgba(168, 85, 247, 0.08)';
             ctxT.fillRect(startTX - ohlPx, transY - 25, (params.girders-1)*gsp + ohlPx + ohrPx, slabH);
             ctxT.strokeStyle = '#a855f7';
             ctxT.lineWidth = 1.5;
             ctxT.strokeRect(startTX - ohlPx, transY - 25, (params.girders-1)*gsp + ohlPx + ohrPx, slabH);
-
+ 
             const gDepth = (params.tf + params.webh + params.bbd) / 10;
             const webW = Math.max(params.webt / 10, 2);
             const tfW = params.tfw / 10;
             const bfW = params.bbw / 10;
-
+ 
             // Draw girders with enhanced styling
             for(let i=0; i<params.girders; i++) {
                 const gx = startTX + i * gsp;
-                ctxT.fillStyle = '#00d4ff';
+                ctxT.fillStyle = isDarkMode ? '#00d4ff' : '#0284c7';
                 ctxT.shadowBlur = 10;
                 ctxT.shadowColor = 'rgba(0, 212, 255, 0.2)';
                 ctxT.fillRect(gx - webW/2, transY - 25 + slabH, webW, gDepth);
-                ctxT.fillStyle = '#0891b2';
+                ctxT.fillStyle = isDarkMode ? '#0891b2' : '#075985';
                 ctxT.fillRect(gx - tfW/2, transY - 25 + slabH - 2, tfW, 2);
                 ctxT.fillRect(gx - bfW/2, transY - 25 + slabH + gDepth - 2, bfW, 2);
-
+ 
                 // Sharp, clear girder labels
                 ctxT.shadowBlur = 0;
                 ctxT.fillStyle = isDarkMode ? '#e2e8f0' : '#0f172a';
@@ -1583,7 +1733,7 @@
                 ctxT.textBaseline = 'alphabetic';
             }
             ctxT.shadowBlur = 0;
-
+ 
             // Right-span section overlay (dashed green) + legend
             if (params.twospan) {
                 const R = rightSec();
@@ -1598,50 +1748,50 @@
                 }
                 ctxT.setLineDash([]);
                 ctxT.font = 'bold 10px "JetBrains Mono", monospace';
-                ctxT.fillStyle = '#00d4ff'; ctxT.fillText(`LEFT SPAN (solid)  D=${params.tf + params.webh + params.bbd}mm`, 14, 18);
-                ctxT.fillStyle = '#22c55e'; ctxT.fillText(`RIGHT SPAN (dashed)  D=${R.tf + R.webh + R.bbd}mm${params.samesec ? '  [same]' : ''}`, 14, 32);
+                ctxT.fillStyle = isDarkMode ? '#00d4ff' : '#0369a1'; ctxT.fillText(`LEFT SPAN (solid)  D=${params.tf + params.webh + params.bbd}mm`, 14, 18);
+                ctxT.fillStyle = isDarkMode ? '#22c55e' : '#15803d'; ctxT.fillText(`RIGHT SPAN (dashed)  D=${R.tf + R.webh + R.bbd}mm${params.samesec ? '  [same]' : ''}`, 14, 32);
                 ctxT.restore();
             }
-
+ 
             // === DIMENSIONS WITH PROPER SPACING - NO OVERLAPS ===
-
+ 
             // Top: Carriageway width (above structure)
             drawDimLine(ctxT, startTX - ohlPx, transY - 52, startTX + (params.girders-1)*gsp + ohrPx, transY - 52, `CW = ${totalW.toFixed(2)}m`, '#00d4ff', {pad: 22});
-
+ 
             // Above slab: Left & Right overhangs (clearly shown above the deck)
             const overhangAboveY = transY - 32;
             drawDimLine(ctxT, startTX - ohlPx, overhangAboveY, startTX, overhangAboveY, `${params.ohl}m`, '#22c55e', {pad: 14});
             const rg = startTX + (params.girders-1)*gsp;
             drawDimLine(ctxT, rg, overhangAboveY, rg + ohrPx, overhangAboveY, `${params.ohr}m`, '#22c55e', {pad: 14});
-
+ 
             // Middle: Girder spacing (staggered vertically to avoid overlap)
             for(let i=0; i<params.girders-1; i++) {
                 const dimY = transY + 42 + i * 22;
                 drawDimLine(ctxT, startTX + i*gsp, dimY, startTX + (i+1)*gsp, dimY, `${params.spacing}m`, '#a855f7', {pad: 18});
             }
-
-
+ 
+ 
             // Right side: Girder depth (moved further right to avoid overlap with overhang)
             const ad = params.tf + params.webh + params.bbd;
             const depthX = rg + Math.max(bfW/2, ohrPx) + 46;
             drawDimLine(ctxT, depthX, transY - 25 + slabH + 6, depthX, transY - 25 + slabH + gDepth, `D=${ad}mm`, '#f59e0b', {pad: 14});
-
+ 
             // Left side: Slab thickness
             drawDimLine(ctxT, depthX, transY - 25, depthX, transY - 25 + slabH, `${params.slab}mm`, '#f59e0b', {pad: 12});
         }
-
+ 
         function drawLongitudinal() {
             const w = canvasL.width;
             const h = canvasL.height;
             ctxL.clearRect(0, 0, w, h);
             ctxL.fillStyle = isDarkMode ? '#01040f' : '#f8fafc';
             ctxL.fillRect(0, 0, w, h);
-
+ 
             // Premium grid background
             ctxL.strokeStyle = isDarkMode ? 'rgba(148, 163, 184, 0.04)' : 'rgba(148, 163, 184, 0.08)';
             for(let i=0; i<w; i+=25) { ctxL.beginPath(); ctxL.moveTo(i,0); ctxL.lineTo(i,h); ctxL.stroke(); }
             for(let i=0; i<h; i+=25) { ctxL.beginPath(); ctxL.moveTo(0,i); ctxL.lineTo(w,i); ctxL.stroke(); }
-
+ 
             const margin = 30;
             const TS = !!params.twospan;
             const gapM = params.gap / 1000;
@@ -1654,27 +1804,27 @@
             let leftEnd = startSX, rightStart = startSX;
             const slabT = params.slab / 10;
             const txtCol = isDarkMode ? '#94a3b8' : '#475569';
-
+ 
             ctxL.strokeStyle = isDarkMode ? 'rgba(148,163,184,0.15)' : 'rgba(148,163,184,0.3)';
             ctxL.beginPath(); ctxL.moveTo(margin, girderY + 20); ctxL.lineTo(w - margin, girderY + 20); ctxL.stroke();
-
-            const spansL = [{ x0: 0, L: params.span, n: params.ncxg, pre: '', col: '#00d4ff', glow: 'rgba(0,212,255,0.25)', tag: TS ? 'LEFT SPAN' : 'SPAN' }];
-            if (TS) spansL.push({ x0: params.span + gapM, L: params.spanR, n: params.ncxgR, pre: 'R', col: '#22c55e', glow: 'rgba(34,197,94,0.25)', tag: 'RIGHT SPAN' });
-
+ 
+            const spansL = [{ x0: 0, L: params.span, n: params.ncxg, pre: '', col: isDarkMode ? '#00d4ff' : '#0284c7', glow: 'rgba(0,212,255,0.25)', tag: TS ? 'LEFT SPAN' : 'SPAN' }];
+            if (TS) spansL.push({ x0: params.span + gapM, L: params.spanR, n: params.ncxgR, pre: 'R', col: isDarkMode ? '#22c55e' : '#16a34a', glow: 'rgba(34,197,94,0.25)', tag: 'RIGHT SPAN' });
+ 
             spansL.forEach((s, si) => {
                 const lx = startSX + s.x0 * longScale + (si > 0 ? extraPx : 0);
                 const rx = lx + s.L * longScale;
                 if (si === 0) leftEnd = rx; else rightStart = lx;
-
+ 
                 ctxL.fillStyle = '#475569';
                 [lx + params.prj * longScale, rx - params.prj * longScale].forEach(px => { ctxL.beginPath(); ctxL.moveTo(px - 7, girderY + 20); ctxL.lineTo(px + 7, girderY + 20); ctxL.lineTo(px, girderY + 5); ctxL.fill(); });
-
+ 
                 ctxL.strokeStyle = s.col; ctxL.lineWidth = 3; ctxL.shadowBlur = 12; ctxL.shadowColor = s.glow;
                 ctxL.beginPath(); ctxL.moveTo(lx, girderY); ctxL.lineTo(rx, girderY); ctxL.stroke();
-
+ 
                 ctxL.fillStyle = 'rgba(168,85,247,0.18)'; ctxL.fillRect(lx, girderY - slabT, rx - lx, slabT);
                 ctxL.strokeStyle = '#a855f7'; ctxL.lineWidth = 1; ctxL.strokeRect(lx, girderY - slabT, rx - lx, slabT);
-
+ 
                 for (let i = 1; i <= s.n; i++) {
                     const cx = lx + (rx - lx) * (i / (s.n + 1));
                     ctxL.shadowBlur = 0;
@@ -1688,25 +1838,25 @@
                 }
                 ctxL.shadowBlur = 0;
                 [lx + params.prj * longScale, rx - params.prj * longScale].forEach(px => { ctxL.fillStyle = s.col; ctxL.fillRect(px - 2, girderY, 4, 11); });
-
+ 
                 drawDimLine(ctxL, lx, girderY + 46, rx, girderY + 46, `${s.tag} = ${s.L}m`, s.col, { pad: 22 });
                 if (si === 0) {
                     drawDimLine(ctxL, lx - 30, girderY - slabT, lx - 30, girderY, `${params.slab}mm`, '#f59e0b', { pad: 14 });
                 }
-
+ 
                 const b1x = lx + params.prj * longScale, b2x = rx - params.prj * longScale;
-                ctxL.fillStyle = '#f59e0b';
+                ctxL.fillStyle = isDarkMode ? '#f59e0b' : '#b45309';
                 [b1x, b2x].forEach(px => { ctxL.beginPath(); ctxL.arc(px, girderY + 16, 4, 0, Math.PI * 2); ctxL.fill(); });
                 ctxL.fillStyle = isDarkMode ? '#e2e8f0' : '#0f172a'; ctxL.font = 'bold 10px "JetBrains Mono", monospace';
                 ctxL.textAlign = 'center'; ctxL.textBaseline = 'middle';
                 ctxL.fillText('B', b1x, girderY + 32); ctxL.fillText('B', b2x, girderY + 32);
                 ctxL.textAlign = 'left'; ctxL.textBaseline = 'alphabetic';
             });
-
+ 
             // Continuous vehicle axis A1 over the full length
             const a1y = girderY - slabT - 14;
             ctxL.save();
-            ctxL.strokeStyle = '#f59e0b'; ctxL.fillStyle = '#f59e0b'; ctxL.lineWidth = 1.5; ctxL.setLineDash([6, 4]);
+            ctxL.strokeStyle = isDarkMode ? '#f59e0b' : '#b45309'; ctxL.fillStyle = isDarkMode ? '#f59e0b' : '#b45309'; ctxL.lineWidth = 1.5; ctxL.setLineDash([6, 4]);
             ctxL.beginPath(); ctxL.moveTo(startSX, a1y); ctxL.lineTo(endSX, a1y); ctxL.stroke();
             ctxL.setLineDash([]);
             ctxL.beginPath(); ctxL.moveTo(endSX, a1y); ctxL.lineTo(endSX - 8, a1y - 4); ctxL.lineTo(endSX - 8, a1y + 4); ctxL.fill();
@@ -1720,29 +1870,29 @@
             }
             ctxL.restore();
         }
-
+ 
         function zoomTransverse(factor) {
             transverseZoom *= factor;
             drawTransverse();
         }
-
+ 
         function resetTransverseZoom() {
             transverseZoom = 1;
             transversePan = { x: 0, y: 0 };
             drawTransverse();
         }
-
+ 
         function zoomLongitudinal(factor) {
             longitudinalZoom *= factor;
             drawLongitudinal();
         }
-
+ 
         function resetLongitudinalZoom() {
             longitudinalZoom = 1;
             longitudinalPan = { x: 0, y: 0 };
             drawLongitudinal();
         }
-
+ 
         // --- Script Generation ---
         function generateFullScript() {
             const btn = document.querySelector('.btn-generate');
@@ -1750,7 +1900,7 @@
             btn.disabled = true;
             document.getElementById('script-status').textContent = 'GENERATING';
             document.getElementById('script-status').className = 'badge badge-amber';
-
+ 
             setTimeout(() => {
                 generatedScript = buildCompleteScript();
                 typeScript(generatedScript);
@@ -1762,18 +1912,18 @@
                 }, 1200);
             }, 400);
         }
-
+ 
         function buildCompleteScript() {
             const cw = ((params.girders-1)*params.spacing + params.ohl + params.ohr).toFixed(2);
             const half = 1.5 * params.spacing;
             const yl = -(half + params.ohl);
             const yr = (half + params.ohr);
-
+ 
             let xcgValues = [];
             for(let i=1; i<=params.ncxg; i++) {
                 xcgValues.push((params.span * i / (params.ncxg + 1)).toFixed(1));
             }
-
+ 
             let ysgValues = [], ysgeValues = [], ewgrValues = [], ewglValues = [];
             for(let i=0; i<params.girders; i++) {
                 const offset = (i - (params.girders-1)/2) * params.spacing;
@@ -1783,7 +1933,7 @@
                 else if(i === params.girders - 1) { ewglValues.push((params.spacing/2).toFixed(1)); ewgrValues.push(params.ohr.toFixed(1)); }
                 else { ewglValues.push((params.spacing/2).toFixed(1)); ewgrValues.push((params.spacing/2).toFixed(1)); }
             }
-
+ 
             let girderCreation = "";
             for(let i=0; i<params.girders; i++) {
                 girderCreation += `IF #NG>${i}
@@ -1796,21 +1946,21 @@ LET#GLC #GL(#I)
 ENDIF
 `;
             }
-
+ 
             // CORRECTED SUPPORT DEFINITION per user request
             let supportDefs = `LOOP#I #NG
-
+ 
 SPT 21+1+#I*10 REF AX NREF #AXS(#I) SX #PRJ
 SPT 121+1+#I*10 REF PT 21+1+#I*10 Z #D/1000 FIX PPMX
 SPTP TYPE LPPMM REF 21+1+#I*10 GRP 31
-
+ 
 SPT 21+8+#I*10 REF AX NREF #AXS(#I) SX #GL(#I)-#PRJ
 SPT 121+8+#I*10 REF PT 21+8+#I*10 Z #D/1000 FIX PXPYPZ
 SPTP TYPE LPPMM REF 21+8+#I*10 GRP 32
-
+ 
 ENDLOOP
 `;
-
+ 
             let xgCreation = "";
             for(let i=0; i<params.ncxg; i++) {
                 xgCreation += `LET#I ${i}
@@ -1831,7 +1981,7 @@ GAXB X1 #SN-#PRJ Y1 -#CW/2 Z1 0 X2 #SN-#PRJ Y2 #CW/2 Z2 0
 LET#XGAXS 'XGS2'
 #INCLUDE XGIRDER
 `;
-
+ 
             // ===== Two-span (mirror) blocks =====
             const TS = !!params.twospan, SAME = !!params.samesec;
             // number of vehicle positions must be an INTEGER (LC generation lists need whole-number steps)
@@ -1841,9 +1991,9 @@ LET#XGAXS 'XGS2'
             const XO = params.span + params.gap / 1000;
             const ncsG = SAME ? 1 : 3, ncsX = SAME ? 2 : 4;
             const NGs = Array.from({length: params.girders}, (_, i) => i);
-
+ 
             const blkVars = TS ? `STO#SN2  ${params.spanR}\nSTO#GAP  ${params.gap / 1000}\nSTO#XO   (#SN+#GAP)\nSTO#LT   (#XO+#SN2)\n` : `STO#LT   #SN\n`;
-
+ 
             let blkSec = '';
             if (TS) {
                 blkSec = `\n$ ---- RIGHT SPAN SECTION DATA ${SAME ? '(same as left span)' : '(manual input)'} ----
@@ -1880,7 +2030,7 @@ VERT 60 -#WEBT2/2[mm] #TF2+#WEBH2[mm]
 VERT 61 -#WEBT2/2[mm] #TF2[mm]
 VERT 62 -#TFW2/2[mm] #TF2[mm]
 VERT 63 -#TFW2/2[mm] 0
-
+ 
 SECT 4 MNO 4 BTYP 'BEAM' TITL 'STEEL CROSS GIRDER - RIGHT SPAN'
 CS 4 'XGIRDERR'
 POLY O MNO 4
@@ -1900,17 +2050,17 @@ VERT 83  -#XGTFW2/2[mm] 0
 `;
                 }
             }
-
+ 
             const blkArr2 = TS ? `$ ---- RIGHT SPAN GIRDER ENDS (X offset = SN + GAP) ----
 LET#XSG2  ${Array(params.girders).fill(XO.toFixed(4)).join(' ')}
 LET#XSGE2  ${Array(params.girders).fill((XO + params.spanR).toFixed(4)).join(' ')}
-
+ 
 LOOP#I #NG
 STO#GL2(#I) SQR((#XSGE2(#I)-#XSG2(#I))^2+(#YSGE(#I)-#YSG(#I))^2)
 ENDLOOP
-
+ 
 ` : '';
-
+ 
             const blkGirderDef2 = TS ? `#DEFINE GIRDER2
 GAXP #AXS IDS 0 S 0.0 TYPE 'S' NCS ${ncsG} GRP 51+#I
 GAXP #AXS IDS 0 S #GLC TYPE 'S' NCS ${ncsG} GRP 51+#I
@@ -1925,9 +2075,9 @@ GAXV #AXS 'WS1' S #GLC V #EWGR(#I)*1000[mm]
 GAXV #AXS 'WS2' S 0.0 V -#EWGL(#I)*1000[mm]
 GAXV #AXS 'WS2' S #GLC V -#EWGL(#I)*1000[mm]
 #ENDDEF
-
+ 
 ` : '';
-
+ 
             const blkGirderCreate2 = TS ? `$ ---- RIGHT SPAN MAIN GIRDERS ----\n` + NGs.map(i => `IF #NG>${i}
 LET#I ${i}
 GAX RG${i+1}
@@ -1937,13 +2087,13 @@ LET#GLC #GL2(#I)
 #INCLUDE GIRDER2
 ENDIF
 `).join('') : '';
-
+ 
             let xcgR = [];
             for (let i = 1; i <= params.ncxgR; i++) xcgR.push((XO + params.spanR * i / (params.ncxgR + 1)).toFixed(3));
             const blkXgDef2 = TS ? `$ ---- RIGHT SPAN CROSS GIRDERS ----
 STO#NCXG2  ${params.ncxgR}
 LET#XCGX2  ${xcgR.join(' ')}
-
+ 
 #DEFINE XGIRDER2
 GAXP #XGAXS IDS 0 S 0.0 TYPE 'S' NCS ${ncsX} GRP 11
 GAXP #XGAXS IDS 0 S #XGLEN TYPE 'S' NCS ${ncsX} GRP 11
@@ -1958,7 +2108,7 @@ LET#XGAXS 'RXG${i+1}'
 #INCLUDE XGIRDER2
 `;
             }
-
+ 
             if (TS) blkXgCreate2 += `$ ---- RIGHT SPAN CROSS GIRDERS AT SUPPORTS ----
 GAX RXGS1
 GAXB X1 #XO+#PRJ Y1 -#CW/2 Z1 0 X2 #XO+#PRJ Y2 #CW/2 Z2 0
@@ -1969,24 +2119,24 @@ GAXB X1 #XO+#SN2-#PRJ Y1 -#CW/2 Z1 0 X2 #XO+#SN2-#PRJ Y2 #CW/2 Z2 0
 LET#XGAXS 'RXGS2'
 #INCLUDE XGIRDER2
 `;
-
+ 
             const blkSupp2 = TS ? `$ ---- RIGHT SPAN SUPPORTS ----
 LET#AXS2 ${NGs.map(i => `'RG${i+1}'`).join(' ')}
-
+ 
 LOOP#I #NG
-
+ 
 SPT 1021+1+#I*10 REF AX NREF #AXS2(#I) SX #PRJ
 SPT 1121+1+#I*10 REF PT 1021+1+#I*10 Z #D2/1000 FIX PPMX
 SPTP TYPE LPPMM REF 1021+1+#I*10 GRP 33
-
+ 
 SPT 1021+8+#I*10 REF AX NREF #AXS2(#I) SX #GL2(#I)-#PRJ
 SPT 1121+8+#I*10 REF PT 1021+8+#I*10 Z #D2/1000 FIX PXPYPZ
 SPTP TYPE LPPMM REF 1021+8+#I*10 GRP 34
-
+ 
 ENDLOOP
-
+ 
 ` : '';
-
+ 
             const blkSlab2 = TS ? `SAR 3 GRP 23 MNO 1 T #ST QREF ABOV
 SARB OUT
 SLNB X1 #XO Y1 #YL Z1 0 X2 #LT Y2 #YL Z2 0
@@ -1996,7 +2146,7 @@ SARB OUT
 SLNB X1 #LT Y1 #YR Z1 0 X2 #XO Y2 #YR Z2 0
 SARB OUT
 SLNB X1 #XO Y1 #YR Z1 0 X2 #XO Y2 #YL Z2 0
-
+ 
 SAR 4 GRP 24 MNO 3 T 75 QREF ABOV
 SARB OUT
 SLNB X1 #XO Y1 #YL+#CBO+0.250 Z1 0 X2 #LT Y2 #YL+#CBO+0.250 Z2 0
@@ -2006,16 +2156,16 @@ SARB OUT
 SLNB X1 #LT Y1 #YR-#CBO-0.250 Z1 0 X2 #XO Y2 #YR-#CBO-0.250 Z2 0
 SARB OUT
 SLNB X1 #XO Y1 #YR-#CBO-0.250 Z1 0 X2 #XO Y2 #YL+#CBO+0.250 Z2 0
-
+ 
 ` : '';
-
+ 
             const blkCB2 = TS ? `LINE TYPE PG P1 ${params.cbload} X1 #XO Y1 #YL+#CBO Z1 0 X2 #LT Y2 #YL+#CBO Z2 0
 LINE TYPE PG P1 ${params.cbload} X1 #XO Y1 #YR-#CBO Z1 0 X2 #LT Y2 #YR-#CBO Z2 0
 ` : '';
             const blkWC2 = TS ? `QUAD GRP 24 TYPE PG P ${params.wcload}\n` : '';
             const blkAse2 = TS ? `GRP2 23 QEMX 0.001 QUEA 0.001\nGRP2 24 QEMX 0.001 QUEA 0.001\n` : '';
             const blkAseLL2 = TS ? `grp2 11 quea 0.001 qemx 0.001\n` : '';
-
+ 
             // ===== IRC 6 live load from carriageway width =====
             const LL = irc6Calc(), Wc = LL.wc, NL = LL.n, RF = LL.rf;
             const AW = 2.3, RW = 2.79, ECL = 0.15, E70 = 1.2;
@@ -2052,7 +2202,7 @@ $ Class A: ${AW} m wide, ${ECL} m from carriageway edge, lane pitch ${pitch.toFi
 ` + train(301, hA, clsA, 1) + train(302, h70, c70R, 1) + (RF < 1 ? train(311, hA, clsA, RF) + train(312, h70, c70R, RF) : '') +
 `LANE NO A1
 ${laneLines.join('\n')}
-
+ 
 ` + fams.map(f => `LOOP#1 #LASS\nLC ${f.base}+#1 TYPE Q GAMU 1.00 GAMF 1.00 TITL '${f.title}'\n${f.items.map(([n, l]) => `COPY NO ${n} REF ${l} DX #1`).join('\n')}\nENDLOOP\n`).join('\n');
             const sup4 = (c, t) => ['beam my', 'beam vz', 'node pz', 'auto uz'].map(q => `supp comb ${c} extr mami etyp ${q} titl "${t}"`).join('\n') + '\n';
             const mxBlock = `comb 1 extr stan base 11000 type none\n    lc (1000 ${fams[fams.length - 1].base}+#LASS 1) type A1\n` +
@@ -2063,15 +2213,15 @@ $ Left span (X = 0 to SN) and right span (X = SN+GAP to LT) are independent stru
 $ Open joint = ${params.gap} mm : no shared nodes, no elements, no couplings across the gap.
 CTRL TOLG 0.005
 ` : '';
-
+ 
             return `$ Teddy code generated by Vikas Kumar Prasad $
 $ ${TS ? 'TWO-SPAN MODEL: LEFT SPAN + ' + params.gap + ' mm GAP + RIGHT SPAN' : 'SINGLE-SPAN MODEL'} $
 +PROG AQUA urs:2
 HEAD Material Properties
-
+ 
 NORM IS IRC112 COUN 91 UNIT 5
 ECHO MAT YES
-
+ 
 STO#NG   ${params.girders}
 STO#S2   ${params.spacing}
 STO#SN   ${params.span}
@@ -2087,7 +2237,7 @@ CONC 1 C #C1 GAM 25
 STEE 2 SIS '500D'
 CONC 3 C 2 GAM 0
 STEE 4 S 450 GAM 78.5
-
+ 
 STO#TFW   ${params.tfw}
 STO#TF    ${params.tf}
 STO#WEBH  ${params.webh}
@@ -2095,7 +2245,7 @@ STO#WEBT  ${params.webt}
 STO#BBW   ${params.bbw}
 STO#BBD   ${params.bbd}
 STO#D (#TF+#WEBH+#BBD)
-
+ 
 SECT 1 MNO 4 BTYP 'BEAM' TITL 'STEEL I GIRDER'
 CS 1 'GIRDER'
 POLY O MNO 4
@@ -2112,7 +2262,7 @@ VERT 20 -#WEBT/2[mm] #TF+#WEBH[mm]
 VERT 21 -#WEBT/2[mm] #TF[mm]
 VERT 22 -#TFW/2[mm] #TF[mm]
 VERT 23 -#TFW/2[mm] 0
-
+ 
 STO#XGTFW   ${params.xgtfw}
 STO#XGTF    ${params.xgtf}
 STO#XGWEBH  ${params.xgwebh}
@@ -2120,7 +2270,7 @@ STO#XGWEBT  ${params.xgwebt}
 STO#XGBBW   ${params.xgbbw}
 STO#XGBBD   ${params.xgbbd}
 STO#XGD (#XGTF+#XGWEBH+#XGBBD)
-
+ 
 SECT 2 MNO 4 BTYP 'BEAM' TITL 'STEEL CROSS GIRDER'
 CS 2 'XGIRDER'
 POLY O MNO 4
@@ -2139,7 +2289,7 @@ VERT 42  -#XGTFW/2[mm] #XGTF[mm]
 VERT 43  -#XGTFW/2[mm] 0
 ${blkSec}
 END
-
+ 
 +PROG SOFIMSHC urs:1
 HEAD SYSTEM DEFINITION
 SYST SPAC GDIV 100000
@@ -2151,17 +2301,17 @@ LET#XSG  ${Array(params.girders).fill('0').join(' ')}
 LET#YSG  ${ysgValues.join(' ')}
 LET#XSGE  ${Array(params.girders).fill(params.span.toFixed(1)).join(' ')}
 LET#YSGE  ${ysgeValues.join(' ')}
-
+ 
 STO#HALF #CW/2
 STO#YL -#HALF-#OHL
 STO#YR  #HALF+#OHR
 LET#EWGR ${ewgrValues.join(' ')}
 LET#EWGL ${ewglValues.join(' ')}
-
+ 
 LOOP#I #NG
 STO#GL(#I) SQR((#XSGE(#I)-#XSG(#I))^2+(#YSGE(#I)-#YSG(#I))^2)
 ENDLOOP
-
+ 
 ${blkArr2}#DEFINE GIRDER
 GAXP #AXS IDS 0 S 0.0 TYPE 'S' NCS 1 GRP 1+#I
 GAXP #AXS IDS 0 S #GLC TYPE 'S' NCS 1 GRP 1+#I
@@ -2176,21 +2326,21 @@ GAXV #AXS 'WS1' S #GLC V #EWGR(#I)*1000[mm]
 GAXV #AXS 'WS2' S 0.0 V -#EWGL(#I)*1000[mm]
 GAXV #AXS 'WS2' S #GLC V -#EWGL(#I)*1000[mm]
 #ENDDEF
-
+ 
 ${blkGirderDef2}${girderCreation}${blkGirderCreate2}
 STO#NCXG  ${params.ncxg}
 STO#XGLEN #CW
 LET#XCGX  ${xcgValues.join(' ')}
-
+ 
 #DEFINE XGIRDER
 GAXP #XGAXS IDS 0 S 0.0 TYPE 'S' NCS 2 GRP 10
 GAXP #XGAXS IDS 0 S #XGLEN TYPE 'S' NCS 2 GRP 10
 #ENDDEF
-
+ 
 ${blkXgDef2}
 ${xgCreation}${blkXgCreate2}
 LET#AXS ${Array.from({length: params.girders}, (_, i) => `'G${i+1}'`).join(' ')}
-
+ 
 ${supportDefs}
 ${blkSupp2}SAR 1 GRP 21 MNO 1 T #ST QREF ABOV
 SARB OUT
@@ -2201,7 +2351,7 @@ SARB OUT
 SLNB X1 #SN Y1 #YR Z1 0 X2 0 Y2 #YR Z2 0
 SARB OUT
 SLNB X1 0 Y1 #YR Z1 0 X2 0 Y2 #YL Z2 0
-
+ 
 SAR 2 GRP 22 MNO 3 T 75 QREF ABOV
 SARB OUT
 SLNB X1 0 Y1 #YL+#CBO+0.250 Z1 0 X2 #SN Y2 #YL+#CBO+0.250 Z2 0
@@ -2211,18 +2361,18 @@ SARB OUT
 SLNB X1 #SN Y1 #YR-#CBO-0.250 Z1 0 X2 0 Y2 #YR-#CBO-0.250 Z2 0
 SARB OUT
 SLNB X1 0 Y1 #YR-#CBO-0.250 Z1 0 X2 0 Y2 #YL+#CBO+0.250 Z2 0
-
+ 
 ${blkSlab2}$ VEHICLE AXIS A1 - CONTINUOUS OVER FULL LENGTH
 GAX A1
 GAXB X1 0 Y1 0 Z1 -#ST/1000 X2 #LT Y2 0 Z2 -#ST/1000
-
+ 
 END
-
+ 
 +PROG AQUA urs:3
 HEAD INTERPOLATION OF SECTIONS
 INTE 0
 END
-
+ 
 +PROG SOFILOAD urs:6
 HEAD DEAD LOAD ONLY
 ACT G_1 GAMU 1.0 TITL 'SELF WEIGHT'
@@ -2234,7 +2384,7 @@ LINE TYPE PG P1 ${params.cbload} X1 0 Y1 #YR-#CBO Z1 0 X2 #SN Y2 #YR-#CBO Z2 0
 ${blkCB2}LC 3 TYPE G_2 TITL 'WEARING COAT'
 QUAD GRP 22 TYPE PG P ${params.wcload}
 ${blkWC2}END
-
+ 
 +PROG ASE urs:4
 HEAD DEAD LOAD ANALYSIS
 CTRL WARN 197
@@ -2242,18 +2392,18 @@ GRP2 21 QEMX 0.001 QUEA 0.001
 GRP2 22 QEMX 0.001 QUEA 0.001
 ${blkAse2}LC 1,2,3
 END
-
+ 
 +prog template urs:24.1
 head LIVE LOAD
 STO#SS 1
 STO#NTP 1
 STO#LASS ${lassN}
 end
-
+ 
 +PROG SOFILOAD urs:24.2
 HEAD VEHICLE & LANE DEFINITION
 ${llBlock}END
-
+ 
 +PROG ASE urs:77.3
 head LIVE LOAD ANALYSIS
 CTRL WARN 398
@@ -2261,14 +2411,14 @@ CTRL WARN 399
 LC all
 grp2 10 quea 0.001 qemx 0.001
 ${blkAseLL2}END
-
+ 
 +prog maxima urs:104.1
 head
 CTRL WARN 399
 ${mxBlock}end
 $ Teddy code generated by Vikas Kumar Prasad $`;
         }
-
+ 
         function typeScript(text) {
             const block = document.getElementById('code-content');
             block.innerHTML = '';
@@ -2290,15 +2440,15 @@ $ Teddy code generated by Vikas Kumar Prasad $`;
             }
             typeLine();
         }
-
+ 
         function escapeHtml(text) {
             return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
-
+ 
         function copyToClipboard() {
             navigator.clipboard.writeText(document.getElementById('code-content').innerText);
         }
-
+ 
         function downloadScript() {
             if (!generatedScript) return;
             const now = new Date();
@@ -2312,118 +2462,347 @@ $ Teddy code generated by Vikas Kumar Prasad $`;
             a.click();
             URL.revokeObjectURL(url);
         }
-
-
-        // --- Analytics Dashboard ---
-        let analyticsData = {
-            visitors: 0,
-            online: 0,
-            interactions: 0,
-            sessionStart: Date.now(),
-            pageLoadTime: 0,
-            domReadyTime: 0
+ 
+ 
+        // --- Visitor Analytics (persistent: today / past / online) ---
+        // SETUP: paste your Firebase Realtime Database URL below to track ALL visitors.
+        // e.g. 'https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app'
+        // Leave empty = LOCAL mode (counts only this browser, for testing).
+        const ANALYTICS_CONFIG = {
+            dbUrl: '',
+            root: 'analytics',
+            timeZone: 'Asia/Kolkata',   // "today" is calculated in this time zone for every visitor
+            heartbeatMs: 25000,         // online ping interval
+            onlineWindowMs: 70000,      // a visitor is "online" if pinged within this window
+            historyDays: 30
         };
+
+        const AN = (() => {
+            const C = ANALYTICS_CONFIG;
+            const REMOTE = !!C.dbUrl;
+            const base = C.dbUrl.replace(/\/+$/, '') + '/' + C.root;
+            const K = { vid: 'vk_an_vid', reg: 'vk_an_reg', day: 'vk_an_day', owner: 'vk_an_owner', local: 'vk_an_local_db', sid: 'vk_an_sid', ses: 'vk_an_ses' };
+            const ls = {
+                get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
+                del: k => { try { localStorage.removeItem(k); } catch (e) {} }
+            };
+            const ss = {
+                get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+                set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} }
+            };
+            const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID().replace(/-/g, '') :
+                (Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
+            const inc = n => ({ '.sv': { increment: n } });
+            const TS = { '.sv': 'timestamp' };
+
+            // ---- owner / bot exclusion ----
+            const qs = new URLSearchParams(location.search);
+            if (qs.get('owner') === '1') ls.set(K.owner, '1');
+            if (qs.get('owner') === '0') ls.del(K.owner);
+            const ua = navigator.userAgent || '';
+            const skip = ls.get(K.owner) === '1' || navigator.webdriver ||
+                /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit/i.test(ua);
+
+            // ---- identity ----
+            let vid = ls.get(K.vid); if (!vid) { vid = uid(); ls.set(K.vid, vid); }
+            let sid = ss.get(K.sid); if (!sid) { sid = uid(); ss.set(K.sid, sid); }
+
+            // ---- server clock ----
+            let offset = null; // serverTime - clientTime
+            const nowSrv = () => Date.now() + (offset || 0);
+            const dayKey = (shiftDays = 0) => new Intl.DateTimeFormat('en-CA', { timeZone: C.timeZone, year: 'numeric', month: '2-digit', day: '2-digit' })
+                .format(new Date(nowSrv() + shiftDays * 86400000));
+
+            // ---- storage backends (same multi-path update format) ----
+            function localLoad() { try { return JSON.parse(ls.get(K.local)) || {}; } catch (e) { return {}; } }
+            function setPath(db, path, val, now) {
+                const parts = path.split('/'); let o = db;
+                for (let i = 0; i < parts.length - 1; i++) {
+                    if (!o[parts[i]] || typeof o[parts[i]] !== 'object') o[parts[i]] = {};
+                    o = o[parts[i]];
+                }
+                const k = parts[parts.length - 1];
+                if (val === null) { delete o[k]; return; }
+                if (val && typeof val === 'object' && val['.sv']) {
+                    if (val['.sv'] === 'timestamp') o[k] = now;
+                    else o[k] = (Number(o[k]) || 0) + val['.sv'].increment;
+                    return;
+                }
+                if (val && typeof val === 'object') { for (const c in val) setPath(db, path + '/' + c, val[c], now); return; }
+                o[k] = val;
+            }
+            async function update(updates) {
+                if (REMOTE) {
+                    const r = await fetch(base + '.json', { method: 'PATCH', body: JSON.stringify(updates) });
+                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                    return;
+                }
+                const db = localLoad(), now = Date.now();
+                for (const p in updates) setPath(db, p, updates[p], now);
+                ls.set(K.local, JSON.stringify(db));
+            }
+            async function getJSON(path) {
+                const r = await fetch(base + '/' + path);
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+            }
+
+            // ---- tracking ----
+            const state = { status: REMOTE ? 'connecting' : 'local', error: '' };
+            let lastBeat = 0, started = false, timer = null;
+
+            async function syncClock() {
+                if (!REMOTE) { offset = 0; return; }
+                const t0 = Date.now();
+                const ts = await getJSON('online/' + sid + '/ts.json');
+                const t1 = Date.now();
+                if (typeof ts === 'number') offset = ts - (t0 + t1) / 2;
+            }
+
+            async function heartbeat() {
+                const now = Date.now();
+                const dt = lastBeat ? Math.min(now - lastBeat, C.heartbeatMs * 2) : 0;
+                lastBeat = now;
+                const day = dayKey();
+                const u = { ['online/' + sid + '/ts']: TS };
+                if (dt > 0) { u['totals/activeMs'] = inc(dt); u['daily/' + day + '/activeMs'] = inc(dt); }
+                const rollover = started && ls.get(K.day) !== day;   // tab left open past midnight
+                if (rollover) u['daily/' + day + '/visitors'] = inc(1);
+                await update(u);
+                if (rollover) ls.set(K.day, day);
+                if (offset === null) await syncClock();
+            }
+
+            function hostOf(ref) { try { return new URL(ref).hostname.slice(0, 80) || 'Direct'; } catch (e) { return 'Direct'; } }
+
+            async function recordVisit() {
+                const day = dayKey();
+                const newVisitor = !ls.get(K.reg);
+                const newDay = ls.get(K.day) !== day;
+                const newSession = !ss.get(K.ses);
+                const u = {};
+                u['totals/pageviews'] = inc(1);
+                u['daily/' + day + '/pageviews'] = inc(1);
+                if (newSession) { u['totals/sessions'] = inc(1); u['daily/' + day + '/sessions'] = inc(1); u['visitors/' + vid + '/visits'] = inc(1); }
+                if (newDay) u['daily/' + day + '/visitors'] = inc(1);
+                if (newVisitor) { u['totals/visitors'] = inc(1); u['daily/' + day + '/new'] = inc(1); u['visitors/' + vid + '/first'] = TS; }
+                u['visitors/' + vid + '/last'] = TS;
+                if (newSession || newVisitor) {
+                    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+                    Object.assign(u, {
+                        ['visitors/' + vid + '/browser']: getBrowser(ua),
+                        ['visitors/' + vid + '/os']: getOS(ua),
+                        ['visitors/' + vid + '/device']: getDevice(ua),
+                        ['visitors/' + vid + '/screen']: screen.width + 'x' + screen.height,
+                        ['visitors/' + vid + '/tz']: tz.slice(0, 60),
+                        ['visitors/' + vid + '/lang']: (navigator.language || '').slice(0, 20),
+                        ['visitors/' + vid + '/ref']: document.referrer ? hostOf(document.referrer) : 'Direct'
+                    });
+                }
+                await update(u);                      // flags are set only after a successful save
+                ls.set(K.reg, '1'); ls.set(K.day, day); ss.set(K.ses, '1');
+            }
+
+            async function start() {
+                if (skip || started) return;
+                try {
+                    await heartbeat();                // also establishes server clock
+                    await recordVisit();
+                    started = true;
+                    state.status = REMOTE ? 'live' : 'local'; state.error = '';
+                    timer = setInterval(() => { if (!document.hidden) heartbeat().catch(() => {}); }, C.heartbeatMs);
+                } catch (e) {
+                    state.status = 'error'; state.error = String(e.message || e);
+                    setTimeout(start, 30000);         // retry
+                }
+            }
+            document.addEventListener('visibilitychange', () => { if (!document.hidden && started) heartbeat().catch(() => {}); });
+            window.addEventListener('pagehide', () => {
+                if (REMOTE && started) { try { fetch(base + '/online/' + sid + '.json', { method: 'DELETE', keepalive: true }).catch(() => {}); } catch (e) {} }
+                else if (!REMOTE && started) { const db = localLoad(); if (db.online) { delete db.online[sid]; ls.set(K.local, JSON.stringify(db)); } }
+            });
+
+            // ---- reading ----
+            async function read() {
+                let totals, daily, online, recent = null;
+                if (REMOTE) {
+                    const [t, d, o, r] = await Promise.all([
+                        getJSON('totals.json'),
+                        getJSON('daily.json?orderBy=' + encodeURIComponent('"$key"') + '&limitToLast=' + C.historyDays),
+                        getJSON('online.json'),
+                        getJSON('visitors.json?orderBy=' + encodeURIComponent('"last"') + '&limitToLast=10').catch(() => null)
+                    ]);
+                    totals = t || {}; daily = d || {}; online = o || {}; recent = r;
+                } else {
+                    const db = localLoad();
+                    totals = db.totals || {}; daily = db.daily || {}; online = db.online || {};
+                    recent = db.visitors || null;
+                }
+                const now = nowSrv();
+                let onlineCount = 0; const stale = {};
+                for (const k in online) {
+                    const age = now - (online[k] && online[k].ts || 0);
+                    if (age < C.onlineWindowMs) onlineCount++;
+                    else if (age > 600000) stale['online/' + k] = null;
+                }
+                if (Object.keys(stale).length) update(stale).catch(() => {});   // prune old entries
+                const today = dayKey(), yday = dayKey(-1);
+                const dT = daily[today] || {}, dY = daily[yday] || {};
+                const days = Object.keys(daily).sort().reverse().map(k => ({
+                    date: k, visitors: daily[k].visitors || 0, news: daily[k].new || 0,
+                    views: daily[k].pageviews || 0, sessions: daily[k].sessions || 0
+                }));
+                const recentList = recent ? Object.values(recent).filter(v => v && v.last)
+                    .sort((a, b) => b.last - a.last).slice(0, 10) : [];
+                return {
+                    today: dT.visitors || 0,
+                    yesterday: dY.visitors || 0,
+                    past: Math.max(0, (totals.visitors || 0) - (dT.new || 0)),
+                    online: onlineCount,
+                    total: totals.visitors || 0,
+                    viewsToday: dT.pageviews || 0,
+                    avgSession: totals.sessions ? Math.round((totals.activeMs || 0) / 1000 / totals.sessions) : 0,
+                    days, recent: recentList, now
+                };
+            }
+
+            return { start, read, state, REMOTE, skip, dayKey };
+        })();
+
+        // ---- Dashboard UI ----
+        let analyticsData = { interactions: 0, sessionStart: Date.now(), pageLoadTime: 0, domReadyTime: 0 };
+        let anRefreshTimer = null;
+
+        function anEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+        function anSet(id, v) { const el = document.getElementById(id); if (el) el.textContent = v; }
+        function anFmtDur(s) { return s >= 60 ? Math.floor(s / 60) + 'm ' + (s % 60) + 's' : s + 's'; }
+        function anFmtAgo(ms) {
+            const s = Math.max(0, Math.floor(ms / 1000));
+            if (s < 60) return s + 's ago'; if (s < 3600) return Math.floor(s / 60) + 'm ago';
+            if (s < 86400) return Math.floor(s / 3600) + 'h ago'; return Math.floor(s / 86400) + 'd ago';
+        }
 
         function toggleAnalytics() {
             const dashboard = document.getElementById('analytics-dashboard');
             dashboard.classList.toggle('hidden');
+            clearInterval(anRefreshTimer);
             if (!dashboard.classList.contains('hidden')) {
                 collectAnalytics();
+                refreshAnalytics();
+                anRefreshTimer = setInterval(refreshAnalytics, 10000);
+                dashboard.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
         }
 
-        function collectAnalytics() {
-            // Browser & Device Info
+        function collectAnalytics() {   // this device's info
             const ua = navigator.userAgent;
-            const browser = getBrowser(ua);
-            const os = getOS(ua);
-            const device = getDevice(ua);
-
-            document.getElementById('browser-info').textContent = browser;
-            document.getElementById('os-info').textContent = os;
-            document.getElementById('screen-info').textContent = `${window.screen.width}x${window.screen.height}`;
-            document.getElementById('device-info').textContent = device;
-
-            // Location (approximate from timezone/language)
-            document.getElementById('country-info').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone.split('/')[0] || 'Unknown';
-            document.getElementById('city-info').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone.split('/')[1] || 'Unknown';
-            document.getElementById('referrer-info').textContent = document.referrer || 'Direct';
-            document.getElementById('lang-info').textContent = navigator.language || 'Unknown';
-
-            // Performance Metrics
-            if (performance && performance.timing) {
-                const timing = performance.timing;
-                analyticsData.pageLoadTime = timing.loadEventEnd - timing.navigationStart;
-                analyticsData.domReadyTime = timing.domContentLoadedEventEnd - timing.navigationStart;
-                document.getElementById('load-time').textContent = analyticsData.pageLoadTime + 'ms';
-                document.getElementById('dom-time').textContent = analyticsData.domReadyTime + 'ms';
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            anSet('browser-info', getBrowser(ua));
+            anSet('os-info', getOS(ua));
+            anSet('screen-info', `${window.screen.width}x${window.screen.height}`);
+            anSet('device-info', getDevice(ua));
+            anSet('country-info', tz.split('/')[0] || 'Unknown');
+            anSet('city-info', (tz.split('/')[1] || 'Unknown').replace(/_/g, ' '));
+            anSet('referrer-info', document.referrer || 'Direct');
+            anSet('lang-info', navigator.language || 'Unknown');
+            const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            if (nav) {
+                analyticsData.pageLoadTime = Math.round(nav.loadEventEnd);
+                analyticsData.domReadyTime = Math.round(nav.domContentLoadedEventEnd);
+                anSet('load-time', analyticsData.pageLoadTime + 'ms');
+                anSet('dom-time', analyticsData.domReadyTime + 'ms');
             }
-            document.getElementById('session-start').textContent = new Date(analyticsData.sessionStart).toLocaleTimeString();
+            anSet('session-start', new Date(analyticsData.sessionStart).toLocaleTimeString());
+        }
 
-            // Stats
-            analyticsData.visitors++;
-            document.getElementById('stat-visitors').textContent = analyticsData.visitors;
-            document.getElementById('stat-online').textContent = '1';
+        async function refreshAnalytics() {
+            const badge = document.getElementById('live-indicator');
+            const note = document.getElementById('an-mode-note');
+            try {
+                const s = await AN.read();
+                anSet('stat-today', s.today);
+                anSet('stat-yesterday', s.yesterday);
+                anSet('stat-past', s.past);
+                anSet('stat-online', s.online);
+                anSet('stat-total', s.total);
+                anSet('stat-views-today', s.viewsToday);
+                anSet('stat-avg-time', anFmtDur(s.avgSession));
+                window.__anDays = s.days;
 
-            // Session timer
-            setInterval(() => {
-                const elapsed = Math.floor((Date.now() - analyticsData.sessionStart) / 1000);
-                document.getElementById('stat-avg-time').textContent = elapsed + 's';
-            }, 1000);
+                const max = Math.max(1, ...s.days.map(d => d.visitors));
+                document.getElementById('an-history').innerHTML = s.days.length ? s.days.map(d =>
+                    `<div class="grid grid-cols-[84px_1fr_48px_48px_48px] gap-3 items-center">
+                        <span class="text-slate-400">${anEsc(d.date)}</span>
+                        <div class="h-1.5 rounded bg-slate-700/40"><div class="h-1.5 rounded bg-cyan-400" style="width:${Math.round(d.visitors / max * 100)}%"></div></div>
+                        <span class="text-cyan-400 text-right">${d.visitors}</span>
+                        <span class="text-emerald-400 text-right">${d.news}</span>
+                        <span class="text-amber-400 text-right">${d.views}</span>
+                    </div>`).join('') : '<div class="text-slate-500">No data yet.</div>';
+
+                document.getElementById('an-recent').innerHTML = s.recent.length ? s.recent.map(v =>
+                    `<div class="flex justify-between gap-3">
+                        <span class="text-slate-300">${anEsc(v.device)} · ${anEsc(v.browser)} · ${anEsc(v.os)}</span>
+                        <span class="text-slate-500">${anEsc((v.tz || '').replace(/_/g, ' '))} · ${Number(v.visits) || 1} visit(s) · ${anFmtAgo(s.now - v.last)}</span>
+                    </div>`).join('') : '<div class="text-slate-500">No visitors yet.</div>';
+
+                if (AN.state.status === 'error') { badge.textContent = '● OFFLINE'; badge.className = 'badge badge-amber'; }
+                else if (AN.REMOTE) { badge.textContent = '● LIVE'; badge.className = 'badge badge-emerald'; }
+                else { badge.textContent = '● LOCAL ONLY'; badge.className = 'badge badge-amber'; }
+                note.classList.toggle('hidden', AN.REMOTE && AN.state.status !== 'error');
+                note.textContent = !AN.REMOTE
+                    ? 'Local mode: counting this browser only. Set ANALYTICS_CONFIG.dbUrl (Firebase Realtime Database) to record all visitors.'
+                    : 'Tracking error: ' + AN.state.error + ' (retrying)';
+            } catch (e) {
+                badge.textContent = '● OFFLINE'; badge.className = 'badge badge-amber';
+                note.classList.remove('hidden'); note.textContent = 'Cannot read analytics database: ' + e.message + '. Check dbUrl and database rules.';
+            }
         }
 
         function getBrowser(ua) {
-            if (ua.includes('Chrome')) return 'Chrome';
-            if (ua.includes('Firefox')) return 'Firefox';
-            if (ua.includes('Safari')) return 'Safari';
-            if (ua.includes('Edge')) return 'Edge';
+            if (/Edg\//.test(ua)) return 'Edge';
+            if (/OPR\/|Opera/.test(ua)) return 'Opera';
+            if (/SamsungBrowser/.test(ua)) return 'Samsung Internet';
+            if (/Firefox|FxiOS/.test(ua)) return 'Firefox';
+            if (/Chrome|CriOS/.test(ua)) return 'Chrome';
+            if (/Safari/.test(ua)) return 'Safari';
             return 'Unknown';
         }
-
         function getOS(ua) {
-            if (ua.includes('Windows')) return 'Windows';
-            if (ua.includes('Mac')) return 'macOS';
-            if (ua.includes('Linux')) return 'Linux';
-            if (ua.includes('Android')) return 'Android';
-            if (ua.includes('iOS')) return 'iOS';
+            if (/Android/.test(ua)) return 'Android';
+            if (/iPhone|iPad|iPod/.test(ua)) return 'iOS';
+            if (/Windows/.test(ua)) return 'Windows';
+            if (/Mac OS X|Macintosh/.test(ua)) return 'macOS';
+            if (/CrOS/.test(ua)) return 'ChromeOS';
+            if (/Linux/.test(ua)) return 'Linux';
             return 'Unknown';
         }
-
         function getDevice(ua) {
-            if (ua.includes('Mobile')) return 'Mobile';
-            if (ua.includes('Tablet')) return 'Tablet';
+            if (/iPad|Tablet/.test(ua) || (/Android/.test(ua) && !/Mobile/.test(ua))) return 'Tablet';
+            if (/Mobi|iPhone|Android/.test(ua)) return 'Mobile';
             return 'Desktop';
         }
 
-        function exportAnalytics() {
-            const data = {
-                timestamp: new Date().toISOString(),
-                browser: document.getElementById('browser-info').textContent,
-                os: document.getElementById('os-info').textContent,
-                device: document.getElementById('device-info').textContent,
-                screen: document.getElementById('screen-info').textContent,
-                country: document.getElementById('country-info').textContent,
-                city: document.getElementById('city-info').textContent,
-                referrer: document.getElementById('referrer-info').textContent,
-                language: document.getElementById('lang-info').textContent,
-                visitors: analyticsData.visitors,
-                sessionDuration: Math.floor((Date.now() - analyticsData.sessionStart) / 1000)
-            };
-
-            const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+        function exportAnalytics() {   // daily history as CSV
+            const rows = [['date', 'unique_visitors', 'new_visitors', 'page_views', 'sessions']];
+            (window.__anDays || []).forEach(d => rows.push([d.date, d.visitors, d.news, d.views, d.sessions]));
+            const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `analytics_${new Date().toISOString().slice(0,10)}.json`;
+            a.download = `analytics_${new Date().toISOString().slice(0, 10)}.csv`;
             a.click();
             URL.revokeObjectURL(url);
         }
 
-        // Track interactions
+        // Track interactions (this visit)
         document.addEventListener('click', () => {
             analyticsData.interactions++;
-            document.getElementById('stat-interactions').textContent = analyticsData.interactions;
+            anSet('stat-interactions', analyticsData.interactions);
         });
+
+        // Start tracking as soon as the page loads (not only when the dashboard is opened)
+        AN.start();
 
         // Init
         window.onload = () => {
@@ -2433,7 +2812,7 @@ $ Teddy code generated by Vikas Kumar Prasad $`;
             resizeCanvases();
             updateDisplayValues();
         };
-
+ 
         window.addEventListener('resize', () => {
             initParticles();
             resizeCanvases();
@@ -2445,7 +2824,7 @@ $ Teddy code generated by Vikas Kumar Prasad $`;
                 camera.updateProjectionMatrix();
             }
         });
-
+ 
         // ===== PREMIUM EXPERIENCE LAYER =====
         (function premiumLayer() {
             const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2494,7 +2873,7 @@ $ Teddy code generated by Vikas Kumar Prasad $`;
             }
         })();
     </script>
-
+ 
     <!-- Analytics Dashboard (Admin Only) -->
     <div id="analytics-dashboard" class="hidden mx-5 mb-8 max-w-[1920px] mx-auto fade-in">
         <div class="glass rounded-2xl p-6">
@@ -2506,38 +2885,68 @@ $ Teddy code generated by Vikas Kumar Prasad $`;
                 </div>
                 <div class="flex items-center gap-3">
                     <button onclick="exportAnalytics()" class="px-4 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/50 text-xs font-semibold text-white transition-all">
-                        Export CSV
+                        Export CSV (daily history)
                     </button>
                     <button onclick="toggleAnalytics()" class="p-2 rounded-lg hover:bg-slate-700/50 text-slate-400 hover:text-white transition-all">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
             </div>
-
+ 
             <!-- Stats Grid -->
+            <div id="an-mode-note" class="hidden mb-4 p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-300"></div>
             <div class="grid grid-cols-4 gap-4 mb-6">
                 <div class="section-card text-center">
-                    <div class="text-2xl font-bold text-cyan-400 font-mono" id="stat-visitors">0</div>
-                    <div class="text-xs text-slate-400 mt-1">Total Visitors</div>
+                    <div class="text-2xl font-bold text-cyan-400 font-mono" id="stat-today">0</div>
+                    <div class="text-xs text-slate-400 mt-1">Today's Visitors</div>
                 </div>
                 <div class="section-card text-center">
-                    <div class="text-2xl font-bold text-violet-400 font-mono" id="stat-online">0</div>
-                    <div class="text-xs text-slate-400 mt-1">Currently Online</div>
+                    <div class="text-2xl font-bold text-cyan-400 font-mono" id="stat-yesterday">0</div>
+                    <div class="text-xs text-slate-400 mt-1">Yesterday</div>
+                </div>
+                <div class="section-card text-center">
+                    <div class="text-2xl font-bold text-violet-400 font-mono" id="stat-past">0</div>
+                    <div class="text-xs text-slate-400 mt-1">Past Visitors (before today)</div>
+                </div>
+                <div class="section-card text-center">
+                    <div class="text-2xl font-bold text-emerald-400 font-mono" id="stat-online">0</div>
+                    <div class="text-xs text-slate-400 mt-1">Online Now</div>
+                </div>
+                <div class="section-card text-center">
+                    <div class="text-2xl font-bold text-amber-400 font-mono" id="stat-total">0</div>
+                    <div class="text-xs text-slate-400 mt-1">All-time Unique Visitors</div>
+                </div>
+                <div class="section-card text-center">
+                    <div class="text-2xl font-bold text-cyan-400 font-mono" id="stat-views-today">0</div>
+                    <div class="text-xs text-slate-400 mt-1">Page Views Today</div>
                 </div>
                 <div class="section-card text-center">
                     <div class="text-2xl font-bold text-emerald-400 font-mono" id="stat-avg-time">0s</div>
-                    <div class="text-xs text-slate-400 mt-1">Avg. Session</div>
+                    <div class="text-xs text-slate-400 mt-1">Avg. Session (all visitors)</div>
                 </div>
                 <div class="section-card text-center">
                     <div class="text-2xl font-bold text-amber-400 font-mono" id="stat-interactions">0</div>
-                    <div class="text-xs text-slate-400 mt-1">Interactions</div>
+                    <div class="text-xs text-slate-400 mt-1">Clicks (this visit)</div>
+                </div>
+            </div>
+
+            <!-- History -->
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <div class="section-card">
+                    <div class="section-card-title">Daily History (last 30 days)</div>
+                    <div class="grid grid-cols-[84px_1fr_48px_48px_48px] gap-3 text-[10px] text-slate-500 font-mono mb-2"><span>Date</span><span></span><span class="text-right">Uniq</span><span class="text-right">New</span><span class="text-right">Views</span></div>
+                    <div id="an-history" class="space-y-2 text-xs font-mono max-h-64 overflow-y-auto"></div>
+                </div>
+                <div class="section-card">
+                    <div class="section-card-title">Recent Visitors</div>
+                    <div id="an-recent" class="space-y-2 text-xs font-mono max-h-64 overflow-y-auto"></div>
                 </div>
             </div>
 
             <!-- Detailed Analytics -->
             <div class="grid grid-cols-2 gap-4">
                 <div class="section-card">
-                    <div class="section-card-title">Device & Browser</div>
+                    <div class="section-card-title">This Device</div>
                     <div id="device-stats" class="space-y-2 text-xs font-mono">
                         <div class="flex justify-between"><span class="text-slate-400">Browser</span><span class="text-cyan-400" id="browser-info">-</span></div>
                         <div class="flex justify-between"><span class="text-slate-400">OS</span><span class="text-cyan-400" id="os-info">-</span></div>
@@ -2548,14 +2957,14 @@ $ Teddy code generated by Vikas Kumar Prasad $`;
                 <div class="section-card">
                     <div class="section-card-title">Location & Source</div>
                     <div class="space-y-2 text-xs font-mono">
-                        <div class="flex justify-between"><span class="text-slate-400">Country</span><span class="text-violet-400" id="country-info">-</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Region</span><span class="text-violet-400" id="country-info">-</span></div>
                         <div class="flex justify-between"><span class="text-slate-400">City</span><span class="text-violet-400" id="city-info">-</span></div>
                         <div class="flex justify-between"><span class="text-slate-400">Referrer</span><span class="text-violet-400" id="referrer-info">-</span></div>
                         <div class="flex justify-between"><span class="text-slate-400">Language</span><span class="text-violet-400" id="lang-info">-</span></div>
                     </div>
                 </div>
             </div>
-
+ 
             <!-- Performance Metrics -->
             <div class="section-card mt-4">
                 <div class="section-card-title">Performance Metrics</div>
@@ -2565,15 +2974,21 @@ $ Teddy code generated by Vikas Kumar Prasad $`;
                     <div class="flex justify-between"><span class="text-slate-400">Session Start</span><span class="text-emerald-400" id="session-start">-</span></div>
                 </div>
             </div>
-
+ 
             <!-- Privacy Notice -->
             <div class="mt-4 p-3 rounded-lg bg-slate-800/30 border border-slate-700/30">
                 <p class="text-[10px] text-slate-500">
-                    <span class="text-amber-400">Privacy Notice:</span> This dashboard collects only standard, privacy-compliant analytics (device type, browser, screen resolution, approximate location, session duration). No personal identities, passwords, precise GPS locations, or private files are collected. All data is stored locally in your browser session.
+                    <span class="text-amber-400">Privacy Notice:</span> Anonymous analytics only: a random visitor ID stored in your browser, device type, browser, OS, screen size, time zone, language, referring site and visit times. No IP address, name, email or precise location is recorded.
                 </p>
             </div>
         </div>
     </div>
-
+ 
+    <!-- Analytics access (owner only): faint icon at the very end of the page, bottom-right -->
+    <div style="display:flex;justify-content:flex-end;padding:0 18px 12px;">
+        <button class="analytics-ghost" onclick="toggleAnalytics()" aria-label="Analytics">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </button>
+    </div>
 </body>
 </html>
