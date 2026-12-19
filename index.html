@@ -1031,6 +1031,14 @@
                                 <label class="input-label">CB Offset <span class="input-unit">m</span></label>
                                 <input type="number" id="input-cbo" value="0.3" step="0.1" min="0.1" max="1" class="input-hq" onchange="updateParam('cbo', this.value)">
                             </div>
+                            <div>
+                                <label class="input-label">Slab Self-Weight Factor <span class="input-unit">&times;</span></label>
+                                <input type="number" id="input-swslab" value="1.0" step="0.05" min="0" max="2" class="input-hq" onchange="updateParam('swslab', this.value)">
+                            </div>
+                            <div>
+                                <label class="input-label">Steel Self-Weight Factor <span class="input-unit">&times;</span></label>
+                                <input type="number" id="input-swsteel" value="1.0" step="0.05" min="0" max="2" class="input-hq" onchange="updateParam('swsteel', this.value)">
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1187,7 +1195,7 @@
             ncxg: 3,
             tfw: 150, tf: 20, webh: 1000, webt: 20, bbw: 600, bbd: 40,
             xgtfw: 300, xgtf: 20, xgwebh: 1000, xgwebt: 16, xgbbw: 300, xgbbd: 30,
-            cbload: 10.0, wcload: 1.67,
+            cbload: 10.0, wcload: 1.67, swslab: 1.0, swsteel: 1.0,
             twospan: 1, samesec: 1, spanR: 20, ncxgR: 3, gap: 25,
             tfwR: 150, tfR: 20, webhR: 1000, webtR: 20, bbwR: 600, bbdR: 40,
             xgtfwR: 300, xgtfR: 20, xgwebhR: 1000, xgwebtR: 16, xgbbwR: 300, xgbbdR: 30
@@ -1965,7 +1973,7 @@ ENDLOOP
             for(let i=0; i<params.ncxg; i++) {
                 xgCreation += `LET#I ${i}
 GAX XG${i+1}
-GAXB X1 #XCGX(#I) Y1 -#CW/2 Z1 0 X2 #XCGX(#I) Y2 #CW/2 Z2 0
+GAXB X1 #XCGX(#I) Y1 #YL Z1 0 X2 #XCGX(#I) Y2 #YR Z2 0
 LET#XGAXS 'XG${i+1}'
 #INCLUDE XGIRDER
 `;
@@ -1973,11 +1981,11 @@ LET#XGAXS 'XG${i+1}'
             // cross girders (diaphragms) on the bearing lines of the left span
             xgCreation += `$ ---- LEFT SPAN CROSS GIRDERS AT SUPPORTS ----
 GAX XGS1
-GAXB X1 #PRJ Y1 -#CW/2 Z1 0 X2 #PRJ Y2 #CW/2 Z2 0
+GAXB X1 #PRJ Y1 #YL Z1 0 X2 #PRJ Y2 #YR Z2 0
 LET#XGAXS 'XGS1'
 #INCLUDE XGIRDER
 GAX XGS2
-GAXB X1 #SN-#PRJ Y1 -#CW/2 Z1 0 X2 #SN-#PRJ Y2 #CW/2 Z2 0
+GAXB X1 #SN-#PRJ Y1 #YL Z1 0 X2 #SN-#PRJ Y2 #YR Z2 0
 LET#XGAXS 'XGS2'
 #INCLUDE XGIRDER
 `;
@@ -1991,6 +1999,8 @@ LET#XGAXS 'XGS2'
             const XO = params.span + params.gap / 1000;
             const ncsG = SAME ? 1 : 3, ncsX = SAME ? 2 : 4;
             const NGs = Array.from({length: params.girders}, (_, i) => i);
+            // self-weight factors are applied through the unit weights (GAM) of slab concrete and structural steel
+            const gamC = +(25 * params.swslab).toFixed(4), gamS = +(78.5 * params.swsteel).toFixed(4);
  
             const blkVars = TS ? `STO#SN2  ${params.spanR}\nSTO#GAP  ${params.gap / 1000}\nSTO#XO   (#SN+#GAP)\nSTO#LT   (#XO+#SN2)\n` : `STO#LT   #SN\n`;
  
@@ -2103,7 +2113,7 @@ GAXP #XGAXS IDS 0 S #XGLEN TYPE 'S' NCS ${ncsX} GRP 11
             if (TS) for (let i = 0; i < params.ncxgR; i++) {
                 blkXgCreate2 += `LET#I ${i}
 GAX RXG${i+1}
-GAXB X1 #XCGX2(#I) Y1 -#CW/2 Z1 0 X2 #XCGX2(#I) Y2 #CW/2 Z2 0
+GAXB X1 #XCGX2(#I) Y1 #YL Z1 0 X2 #XCGX2(#I) Y2 #YR Z2 0
 LET#XGAXS 'RXG${i+1}'
 #INCLUDE XGIRDER2
 `;
@@ -2111,11 +2121,11 @@ LET#XGAXS 'RXG${i+1}'
  
             if (TS) blkXgCreate2 += `$ ---- RIGHT SPAN CROSS GIRDERS AT SUPPORTS ----
 GAX RXGS1
-GAXB X1 #XO+#PRJ Y1 -#CW/2 Z1 0 X2 #XO+#PRJ Y2 #CW/2 Z2 0
+GAXB X1 #XO+#PRJ Y1 #YL Z1 0 X2 #XO+#PRJ Y2 #YR Z2 0
 LET#XGAXS 'RXGS1'
 #INCLUDE XGIRDER2
 GAX RXGS2
-GAXB X1 #XO+#SN2-#PRJ Y1 -#CW/2 Z1 0 X2 #XO+#SN2-#PRJ Y2 #CW/2 Z2 0
+GAXB X1 #XO+#SN2-#PRJ Y1 #YL Z1 0 X2 #XO+#SN2-#PRJ Y2 #YR Z2 0
 LET#XGAXS 'RXGS2'
 #INCLUDE XGIRDER2
 `;
@@ -2233,10 +2243,11 @@ STO#CBO  ${params.cbo}
 STO#C1   ${params.concrete}
 ${blkVars}
 STO#CW ((#NG-1)*#S2+#OHL+#OHR)
-CONC 1 C #C1 GAM 25
+$ Self-weight factors: slab x${params.swslab} (25 kN/m3 -> ${gamC}), steel x${params.swsteel} (78.5 kN/m3 -> ${gamS})
+CONC 1 C #C1 GAM ${gamC}
 STEE 2 SIS '500D'
 CONC 3 C 2 GAM 0
-STEE 4 S 450 GAM 78.5
+STEE 4 S 450 GAM ${gamS}
  
 STO#TFW   ${params.tfw}
 STO#TF    ${params.tf}
@@ -2302,7 +2313,7 @@ LET#YSG  ${ysgValues.join(' ')}
 LET#XSGE  ${Array(params.girders).fill(params.span.toFixed(1)).join(' ')}
 LET#YSGE  ${ysgeValues.join(' ')}
  
-STO#HALF #CW/2
+STO#HALF (#NG-1)*#S2/2
 STO#YL -#HALF-#OHL
 STO#YR  #HALF+#OHR
 LET#EWGR ${ewgrValues.join(' ')}
@@ -2329,7 +2340,7 @@ GAXV #AXS 'WS2' S #GLC V -#EWGL(#I)*1000[mm]
  
 ${blkGirderDef2}${girderCreation}${blkGirderCreate2}
 STO#NCXG  ${params.ncxg}
-STO#XGLEN #CW
+STO#XGLEN (#YR-#YL)
 LET#XCGX  ${xcgValues.join(' ')}
  
 #DEFINE XGIRDER
@@ -2356,7 +2367,7 @@ SAR 2 GRP 22 MNO 3 T 75 QREF ABOV
 SARB OUT
 SLNB X1 0 Y1 #YL+#CBO+0.250 Z1 0 X2 #SN Y2 #YL+#CBO+0.250 Z2 0
 SARB OUT
-SLNB X1 #SN Y1 #YL+#CBO+0.250 Z1 0 X2 #SN Y2 #YR+#CBO+0.250 Z2 0
+SLNB X1 #SN Y1 #YL+#CBO+0.250 Z1 0 X2 #SN Y2 #YR-#CBO-0.250 Z2 0
 SARB OUT
 SLNB X1 #SN Y1 #YR-#CBO-0.250 Z1 0 X2 0 Y2 #YR-#CBO-0.250 Z2 0
 SARB OUT
